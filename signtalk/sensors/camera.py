@@ -36,9 +36,20 @@ data/models/hand_landmarker.task. See README.md.
 Not verified:
     landmarks_to_vector() was checked on hand shapes typed in by hand: a flat
     hand gave flex 0.00 to 0.10, a fist gave 0.98, and a 30 degree turn over
-    0.1 s gave 5.24 rad/s as expected. It has not yet run on a live webcam
-    image, because macOS refused camera access to the session that wrote
-    it. Accuracy on real hands has not been measured.
+    0.1 s gave 5.24 rad/s as expected.
+
+    One 10-second live run on the MacBook webcam (scripts/camera_check.py,
+    2 December 2026): 258 images at 26 per second, a hand found in 103 of
+    them (40 percent), with a 4-second stretch where tracking lost the
+    hand. Index to pinky flex read 0.26 to 0.45 with the hand open and 0.72
+    to 0.80 in a fist, so the two are separable but the scaling is off:
+    open does not reach 0 and a fist does not reach 1. Gyroscope readings
+    reached 7 rad/s and include tracking jitter. The contact channel read 1
+    during the fist. Accuracy on real signing has not been measured.
+
+    macOS camera permission: the app that runs Python (for example
+    Terminal) must be allowed in System Settings > Privacy & Security >
+    Camera, and then restarted.
 """
 
 from __future__ import annotations
