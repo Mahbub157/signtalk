@@ -188,6 +188,12 @@ class CameraSource(SensorSource):
         min_confidence: How sure MediaPipe must be, from 0 to 1, before it
             reports a hand and keeps tracking it. MediaPipe's default is 0.5.
             Lower values find more hands and more false ones.
+
+    After each yielded frame, `last_landmarks` holds the raw hand points
+    behind it: "world" (3-D, meters, what the 12 channels are computed from),
+    "image" (x and y as a share of image width and height, z relative depth,
+    the format most public datasets store) and "is_left". Used to compare the
+    two coordinate systems on the same frames.
     """
 
     name = "camera"
@@ -204,6 +210,7 @@ class CameraSource(SensorSource):
         self.landmarker_path = Path(landmarker_path)
         self.on_image = on_image
         self.min_confidence = min_confidence
+        self.last_landmarks: dict | None = None
         if not self.landmarker_path.exists():
             raise FileNotFoundError(
                 f"Hand model not found at {self.landmarker_path}. Download it with:\n"
@@ -257,6 +264,11 @@ class CameraSource(SensorSource):
                 is_left = result.handedness[0][0].category_name == "Left"
                 dt = now - previous_time if previous_time is not None else 0.0
                 vector, previous_rotation = landmarks_to_vector(world, is_left, previous_rotation, dt)
+                self.last_landmarks = {
+                    "world": world,
+                    "image": np.array([[p.x, p.y, p.z] for p in result.hand_landmarks[0]]),
+                    "is_left": is_left,
+                }
                 previous_time = now
                 if self.on_image:
                     self.on_image(image_bgr, result.hand_landmarks[0])
