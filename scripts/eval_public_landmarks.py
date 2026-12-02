@@ -112,6 +112,16 @@ def control_own_frames(clf: Classifier, camera_dir: Path) -> dict | None:
     return {"frames": total, "correct": correct, "accuracy": round(correct / total, 4)}
 
 
+def coordinate_comparison_summary(path: Path = Path("docs/results/coordinate_comparison.txt")) -> str | None:
+    """The summary line from scripts/compare_coordinates.py, if that test has been run."""
+    if not path.exists():
+        return None
+    for line in path.read_text().splitlines():
+        if line.startswith("Across letters"):
+            return line.strip()
+    return None
+
+
 def file_sha256(path: Path) -> str | None:
     if not path.exists():
         return None
@@ -202,8 +212,18 @@ def format_report(r: dict) -> str:
             f"percent of each session) scored {control['accuracy']:.3f} ({control['correct']} of "
             f"{control['frames']}). The repetition is therefore not what makes the public data "
             "fail. The public hands produce channel values outside the ranges the model learned "
-            "from one person on one webcam. This test cannot separate how much of that comes "
-            "from different people and how much from the different coordinate system.",
+            "from one person on one webcam.",
+        ]
+    comparison = coordinate_comparison_summary()
+    if comparison:
+        lines += [
+            "",
+            "Cause: a later test, `scripts/compare_coordinates.py`, read our own hand in both "
+            "coordinate systems on the same frames. " + comparison + " The 0.199 result "
+            "therefore mainly reflects the format mismatch: the model was trained on 3-D points "
+            "in meters, and the public files store 2-D image points. Whether the model works on "
+            "other people once both sides use the same format has not been tested. Details: "
+            "`docs/results/coordinate_comparison.txt`.",
         ]
     lines += [
         "",

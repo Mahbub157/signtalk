@@ -40,6 +40,8 @@ Source for these figures: the docstring of `signtalk/sensors/camera.py`, and com
 - Letter C reads close to B: a flat hand is 0.2 to 0.3 per finger, a C is 0.4 to 0.5.
 - The rotation (gyroscope) values include tracking jitter, up to 7 radians per second.
 - The contact channel read 0 in every frame of every letter session, including A, where the thumb rests beside the fist. It read 1 in 251 of 1,796 frames of movement between letters.
+- MediaPipe labels the right hand as "Left". It expects a mirrored, selfie-style image, and our webcam images are not mirrored. It reported "Left" in all 599 frames of the two landmark sessions (`docs/results/coordinate_comparison.txt`). Bend values are unaffected because they are angles. The orientation channels in our recordings use flipped sideways axes as a result.
+- The 12 channels are computed from 3-D points in meters. Read from 2-D image points instead, the same hand gives finger bend values 0.04 to 0.20 lower (`docs/results/coordinate_comparison.txt`). Data from another source must use the same format.
 
 ## Speech: working
 

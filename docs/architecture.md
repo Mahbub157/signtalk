@@ -65,5 +65,7 @@ The classifier labels a new window every 5 frames: 10 times a second on syntheti
 
 - The same `features.py`, `classify.py` and `assembler.py` code ran on both stand-in sensors. Only the sensor file and the training data changed.
 - The webcam model is loaded by the same `Classifier` class as the synthetic model.
-- What does not carry over is the trained model. A model trained on one sensor does not work on another, and the webcam model did not work on other people's hands (`docs/results/public_landmarks_eval.md`). The glove will need its own training data, from more than one person.
+- What does not carry over is the trained model. A model trained on one sensor does not work on another.
+- The same holds within one sensor when the input format changes. The webcam model scored 0.199 on a public dataset (`docs/results/public_landmarks_eval.md`). The model was trained on MediaPipe's 3-D points; the public files store 2-D image points. Our own hand read in 2-D moved to within 0.03 to 0.04 of the public values, closing 80 percent of the gap (`docs/results/coordinate_comparison.txt`, letters A and B). Every source feeding the converter must use the same coordinate system as the training data.
+- Whether the model works on other people's hands in a matching format has not been tested. The glove will need its own training data, and data from more than one person.
 - The live webcam is not yet connected through the assembler to speech. That path has only run with the synthetic sensor (`scripts/demo.py`).

@@ -28,7 +28,9 @@ Confusion table (rows are the true letter, columns are the model's answer):
 | L | 0 | 0 | 0 | 0 | 0 | 405 |
 | Y | 0 | 0 | 0 | 0 | 0 | 403 |
 
-Control: the same single-frame repetition on our own held-out frames (last 30 percent of each session) scored 1.000 (626 of 626). The repetition is therefore not what makes the public data fail. The public hands produce channel values outside the ranges the model learned from one person on one webcam. This test cannot separate how much of that comes from different people and how much from the different coordinate system.
+Control: the same single-frame repetition on our own held-out frames (last 30 percent of each session) scored 1.000 (626 of 626). The repetition is therefore not what makes the public data fail. The public hands produce channel values outside the ranges the model learned from one person on one webcam.
+
+Cause: a later test, `scripts/compare_coordinates.py`, read our own hand in both coordinate systems on the same frames. Across letters (gaps added together), switching our hand to 2-D image points closes 80% of the gap: 0.31 in 3-D, 0.06 in 2-D. The 0.199 result therefore mainly reflects the format mismatch: the model was trained on 3-D points in meters, and the public files store 2-D image points. Whether the model works on other people once both sides use the same format has not been tested. Details: `docs/results/coordinate_comparison.txt`.
 
 Differences between this data and the training data (see the script docstring):
 single frames repeated, so gyroscope and within-window spread are 0;
