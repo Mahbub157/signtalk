@@ -1,0 +1,23 @@
+Coordinate system comparison: our hand in 3-D world points vs 2-D image points,
+against the public dataset (2-D image points). Webcam stand-in, not glove data.
+Values are mean finger bend, 0 straight to 1 bent, from signtalk/sensors/camera.py.
+
+Letter A: 300 of our frames from 1 session(s), 404 public samples. Our hand reported as left in 100% of frames.
+                                 thumb   index  middle    ring   pinky
+  ours, 3-D world points          0.27    0.89    1.00    0.91    0.86
+  ours, 2-D image points          0.23    0.80    0.83    0.86    0.81
+  public, 2-D image points        0.13    0.78    0.80    0.84    0.86
+  Average gap to public, index to pinky: 3-D 0.10, 2-D 0.03. Switching to 2-D closes 72% of the gap.
+  Check: 3-D values match the saved CSV to within 0.00000.
+
+Letter B: 299 of our frames from 1 session(s), 400 public samples. Our hand reported as left in 100% of frames.
+                                 thumb   index  middle    ring   pinky
+  ours, 3-D world points          0.50    0.32    0.28    0.24    0.24
+  ours, 2-D image points          0.37    0.12    0.10    0.07    0.07
+  public, 2-D image points        0.81    0.07    0.03    0.04    0.07
+  Average gap to public, index to pinky: 3-D 0.22, 2-D 0.04. Switching to 2-D closes 84% of the gap.
+  Check: 3-D values match the saved CSV to within 0.00000.
+
+Across letters (gaps added together), switching our hand to 2-D image points closes 80% of the gap: 0.31 in 3-D, 0.06 in 2-D.
+Finding: the coordinate system explains most of the offset. The 0.199 result is mainly a format difference, not only a failure to generalise across people.
+Limit: one person's hand, one short session per letter.
