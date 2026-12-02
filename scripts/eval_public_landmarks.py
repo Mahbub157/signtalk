@@ -42,6 +42,15 @@ data/README.md):
     .venv/bin/python scripts/eval_public_landmarks.py
 
 Writes docs/results/public_landmarks_eval.md and .json.
+
+To test the model trained on 2-D image points instead
+(`python -m signtalk.model.train_camera --coords image`), which matches the
+public dataset's format:
+
+    .venv/bin/python scripts/eval_public_landmarks.py --model data/models/camera_2d_gesture_model.joblib
+
+Writes docs/results/public_landmarks_eval_2d.md and .json. Its control uses
+our own held-out frames rebuilt from 2-D image points, the same format.
 """
 
 from __future__ import annotations
@@ -87,6 +96,22 @@ def load_samples(dataset_dir: Path) -> list[tuple[str, str, np.ndarray]]:
     return samples
 
 
+def control_own_frames_2d(clf: Classifier, landmark_dir: Path) -> dict | None:
+    """The same control for the 2-D model: our held-out frames, rebuilt from 2-D image points."""
+    from signtalk.model.train_camera import TRAIN_FRACTION, load_sessions
+
+    total = correct = 0
+    for s in load_sessions(landmark_dir, set(), coords="image"):
+        if s["label"] not in LETTERS:
+            continue
+        for vector in s["vectors"][int(len(s["vectors"]) * TRAIN_FRACTION):]:
+            total += 1
+            correct += clf.predict([vector] * clf.window_size)[0] == s["label"]
+    if total == 0:
+        return None
+    return {"frames": total, "correct": correct, "accuracy": round(correct / total, 4)}
+
+
 def control_own_frames(clf: Classifier, camera_dir: Path) -> dict | None:
     """Same single-frame repetition applied to our own held-out frames.
 
@@ -130,8 +155,9 @@ def file_sha256(path: Path) -> str | None:
 
 def evaluate(dataset_dir: Path, model_path: Path) -> dict:
     clf = Classifier.load(model_path)
-    if clf.data_source != "camera":
-        raise ValueError(f"Expected the camera-trained model, got one trained on {clf.data_source}")
+    if clf.data_source not in ("camera", "camera_image"):
+        raise ValueError(f"Expected a camera-trained model, got one trained on {clf.data_source}")
+    two_d = clf.data_source == "camera_image"
 
     y_true, y_pred, confidences = [], [], []
     for letter, _name, points in load_samples(dataset_dir):
@@ -159,6 +185,7 @@ def evaluate(dataset_dir: Path, model_path: Path) -> dict:
         "model": str(model_path),
         "model_sha256": file_sha256(model_path),
         "model_trained_on": clf.data_source,
+        "model_coords": "2-D image points" if two_d else "3-D world points",
         "window": f"{clf.window_size} copies of one frame",
         "letters": list(LETTERS),
         "samples": len(y_true),
@@ -169,17 +196,29 @@ def evaluate(dataset_dir: Path, model_path: Path) -> dict:
         "per_letter": per_letter,
         "confusion_columns": columns,
         "confusion_matrix": matrix.tolist(),
-        "control_own_frames_repeated": control_own_frames(clf, Path("data/camera")),
+        "control_own_frames_repeated": (control_own_frames_2d(clf, Path("data/camera_landmarks")) if two_d
+                                        else control_own_frames(clf, Path("data/camera"))),
     }
 
 
 def format_report(r: dict) -> str:
     cols = r["confusion_columns"]
+    two_d = r["model_trained_on"] == "camera_image"
     lines = [
-        "# Cross-subject test on public hand landmark data",
+        "# Cross-subject test on public hand landmark data"
+        + (", model trained on 2-D image points" if two_d else ""),
         "",
         f"**{r['statement']}**",
         "",
+    ]
+    if two_d:
+        lines += [
+            "This model was trained on our webcam recordings with the 12 channels computed from "
+            "2-D image points, the same format as the public files. The earlier model, trained on "
+            "3-D world points, scored 0.199 on the same samples (`docs/results/public_landmarks_eval.md`).",
+            "",
+        ]
+    lines += [
         f"- Dataset: {r['dataset']}",
         f"- Letters: {', '.join(r['letters'])}. Samples: {r['samples']}.",
         f"- Model: `{r['model']}`, trained on {r['model_trained_on']} recordings, not changed.",
@@ -210,11 +249,12 @@ def format_report(r: dict) -> str:
             "",
             f"Control: the same single-frame repetition on our own held-out frames (last 30 "
             f"percent of each session) scored {control['accuracy']:.3f} ({control['correct']} of "
-            f"{control['frames']}). The repetition is therefore not what makes the public data "
-            "fail. The public hands produce channel values outside the ranges the model learned "
-            "from one person on one webcam.",
+            f"{control['frames']})."
+            + ("" if two_d else " The repetition is therefore not what makes the public data "
+               "fail. The public hands produce channel values outside the ranges the model learned "
+               "from one person on one webcam."),
         ]
-    comparison = coordinate_comparison_summary()
+    comparison = None if two_d else coordinate_comparison_summary()
     if comparison:
         lines += [
             "",
@@ -229,7 +269,8 @@ def format_report(r: dict) -> str:
         "",
         "Differences between this data and the training data (see the script docstring):",
         "single frames repeated, so gyroscope and within-window spread are 0;",
-        "image coordinates rather than 3-D meters; handedness unknown, all treated as right hands.",
+        ("handedness unknown, all treated as right hands." if two_d else
+         "image coordinates rather than 3-D meters; handedness unknown, all treated as right hands."),
         "",
     ]
     return "\n".join(lines)
@@ -246,10 +287,11 @@ def main() -> None:
     report = format_report(result)
     print(report)
 
+    stem = "public_landmarks_eval_2d" if result["model_trained_on"] == "camera_image" else "public_landmarks_eval"
     args.results_dir.mkdir(parents=True, exist_ok=True)
-    (args.results_dir / "public_landmarks_eval.json").write_text(json.dumps(result, indent=2) + "\n")
-    (args.results_dir / "public_landmarks_eval.md").write_text(report)
-    print(f"Wrote {args.results_dir}/public_landmarks_eval.md and .json")
+    (args.results_dir / f"{stem}.json").write_text(json.dumps(result, indent=2) + "\n")
+    (args.results_dir / f"{stem}.md").write_text(report)
+    print(f"Wrote {args.results_dir}/{stem}.md and .json")
 
 
 if __name__ == "__main__":

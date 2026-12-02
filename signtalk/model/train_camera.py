@@ -36,6 +36,19 @@ Run from the repository root:
 
 The model is saved to data/models/camera_gesture_model.joblib. The synthetic
 model used by scripts/demo.py is not touched.
+
+2-D image points (--coords image):
+    By default the 12 channels come from MediaPipe's 3-D world points in
+    meters, as saved in each session CSV. With --coords image, the channels
+    are rebuilt from the 2-D image points (x and y as a share of the image,
+    z relative depth) saved by `scripts/collect.py <letter> --save-landmarks`.
+    That is the format of the public dataset in scripts/eval_public_landmarks.py.
+    Only sessions under data/camera_landmarks/ have these points. The model
+    is saved to data/models/camera_2d_gesture_model.joblib, so the 3-D model
+    is not touched. The contact channel's 2.5 cm threshold is applied to
+    image units in this mode, so it no longer means 2.5 cm.
+
+    .venv/bin/python -m signtalk.model.train_camera --coords image
 """
 
 from __future__ import annotations
@@ -62,6 +75,9 @@ from signtalk.sensors.synthetic import CHANNEL_NAMES
 
 DATA_DIR = Path("data/camera")
 DEFAULT_MODEL_PATH = Path("data/models/camera_gesture_model.joblib")
+LANDMARK_DATA_DIR = Path("data/camera_landmarks")
+IMAGE_MODEL_PATH = Path("data/models/camera_2d_gesture_model.joblib")
+COORDS = ("world", "image")
 TRAIN_FRACTION = 0.7
 SPLIT_NAME = "same-session time split"
 SPLIT_WARNING = (
@@ -71,8 +87,35 @@ SPLIT_WARNING = (
 )
 
 
-def load_sessions(data_dir: Path, exclude: set[str]) -> list[dict]:
-    """Read every session CSV under data_dir, in time order within each file."""
+def image_point_vectors(csv_path: Path, timestamps: list[float]) -> list[list[float]]:
+    """Rebuild the 12 channels from the 2-D image points saved next to a session CSV."""
+    from signtalk.sensors.camera import landmarks_to_vector
+
+    npz_path = csv_path.with_name(csv_path.name.replace(".csv", ".landmarks.npz"))
+    if not npz_path.exists():
+        raise FileNotFoundError(f"{csv_path.name} has no saved landmarks ({npz_path.name}). "
+                                "Record it with scripts/collect.py --save-landmarks.")
+    with np.load(npz_path, allow_pickle=False) as z:
+        image, is_left = z["image"], z["is_left"]
+    if len(image) != len(timestamps):
+        raise ValueError(f"{npz_path.name} has {len(image)} frames, the CSV has {len(timestamps)}")
+    vectors, rotation, previous_t = [], None, None
+    for points, left, t in zip(image, is_left, timestamps):
+        dt = t - previous_t if previous_t is not None else 0.0
+        vector, rotation = landmarks_to_vector(points, bool(left), rotation, dt)
+        vectors.append(vector)
+        previous_t = t
+    return vectors
+
+
+def load_sessions(data_dir: Path, exclude: set[str], coords: str = "world") -> list[dict]:
+    """Read every session under data_dir, in time order within each file.
+
+    coords="world" uses the 12 channels saved in the CSV (from 3-D points).
+    coords="image" rebuilds them from the saved 2-D image points.
+    """
+    if coords not in COORDS:
+        raise ValueError(f"coords must be one of {COORDS}")
     sessions = []
     for path in sorted(data_dir.glob("*/*.csv")):
         if path.name in exclude:
@@ -81,7 +124,10 @@ def load_sessions(data_dir: Path, exclude: set[str]) -> list[dict]:
             rows = list(csv.DictReader(f))
         if not rows:
             continue
-        vectors = [[float(r[ch]) for ch in CHANNEL_NAMES] for r in rows]
+        if coords == "image":
+            vectors = image_point_vectors(path, [float(r["timestamp"]) for r in rows])
+        else:
+            vectors = [[float(r[ch]) for ch in CHANNEL_NAMES] for r in rows]
         sessions.append({"name": path.name, "label": rows[0]["label"], "vectors": vectors})
     if not sessions:
         raise FileNotFoundError(f"No session files found in {data_dir}. Record some with scripts/collect.py.")
@@ -139,8 +185,9 @@ def train(
     window_size: int = DEFAULT_WINDOW_SIZE,
     window_step: int = DEFAULT_WINDOW_STEP,
     seed: int = 0,
+    coords: str = "world",
 ) -> dict:
-    sessions = load_sessions(data_dir, exclude or set())
+    sessions = load_sessions(data_dir, exclude or set(), coords)
 
     train_parts, test_parts = defaultdict(list), defaultdict(list)
     counts = defaultdict(lambda: {"sessions": 0, "frames": 0, "train_available": 0, "test_available": 0})
@@ -174,7 +221,8 @@ def train(
         "channel_names": list(CHANNEL_NAMES),
         "feature_names": feature_names(CHANNEL_NAMES),
         "classes": [str(c) for c in model.classes_],
-        "data_source": "camera",
+        "data_source": "camera" if coords == "world" else "camera_image",
+        "coords": coords,
         "evaluation": SPLIT_NAME,
         "accuracy": float(accuracy_score(y_test, predicted)),
         "sessions": [s["name"] for s in sessions],
@@ -188,6 +236,9 @@ def train(
 
 def print_report(r: dict) -> None:
     print("Camera data. The webcam is a stand-in for the glove, not glove data.")
+    if r.get("coords") == "image":
+        print("Channels rebuilt from 2-D image points (the public dataset's format), "
+              "not the 3-D world points used by the live sensor.")
     print(f"Sessions used: {len(r['sessions'])}. Window {r['window_size']} frames, step "
           f"{r['window_step']}. Split: first {TRAIN_FRACTION:.0%} of each session trains, "
           f"last {1 - TRAIN_FRACTION:.0%} tests.\n")
@@ -221,15 +272,20 @@ def save(r: dict, path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train the classifier on camera recordings.")
-    parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
-    parser.add_argument("--out", type=Path, default=DEFAULT_MODEL_PATH)
+    parser.add_argument("--coords", choices=COORDS, default="world",
+                        help="world: 3-D points (default). image: 2-D image points, needs --save-landmarks sessions")
+    parser.add_argument("--data-dir", type=Path, default=None)
+    parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--exclude", nargs="*", default=[], help="session CSV file names to leave out")
     args = parser.parse_args()
+    image = args.coords == "image"
+    data_dir = args.data_dir or (LANDMARK_DATA_DIR if image else DATA_DIR)
+    out = args.out or (IMAGE_MODEL_PATH if image else DEFAULT_MODEL_PATH)
 
-    result = train(args.data_dir, set(args.exclude))
+    result = train(data_dir, set(args.exclude), coords=args.coords)
     print_report(result)
-    save(result, args.out)
-    print(f"\nSaved model to {args.out}")
+    save(result, out)
+    print(f"\nSaved model to {out}")
 
 
 if __name__ == "__main__":
