@@ -1,0 +1,24 @@
+REPLAY of recorded webcam frames, not the live camera. Held-out part of each recording.
+Signing: CAB LAB BAY CLAY
+
+   0.67s  letter C   (word so far: C)
+   4.17s  letter A   (word so far: CA)
+   7.67s  letter B   (word so far: CAB)
+  11.03s  word "CAB"
+  12.20s  letter L   (word so far: L)
+  15.70s  letter A   (word so far: LA)
+  19.20s  letter B   (word so far: LAB)
+  22.37s  word "LAB"
+  23.57s  letter B   (word so far: B)
+  27.07s  letter A   (word so far: BA)
+  30.57s  letter Y   (word so far: BAY)
+  33.93s  word "BAY"
+  35.10s  letter C   (word so far: C)
+  38.60s  letter L   (word so far: CL)
+  42.10s  letter A   (word so far: CLA)
+  45.60s  letter Y   (word so far: CLAY)
+  48.80s  word "CLAY"
+
+Signed: CAB LAB BAY CLAY
+Heard:  CAB LAB BAY CLAY
+Predictions: 255. Letters committed: CABLABBAYCLAY.

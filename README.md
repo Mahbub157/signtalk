@@ -21,12 +21,13 @@ Every number below comes from a file in this repository. The last column says wh
 | Webcam stand-in sensor | Turns 21 tracked hand points into the same 12 glove-shaped numbers. 30 images per second. A still hand was found in 299 of 299 images. | `signtalk/sensors/camera.py` |
 | Webcam recordings | 8 sessions, one person: letters A, B, C, L and Y, plus movement between letters. 3,882 frames, every one with a hand detected. | `docs/results/camera_sessions.txt` |
 | Classifier on webcam data, same person | 0.988 accuracy (83 of 84 test windows). This is a same-session time split: the model trained on the first 70 percent of each recording and was tested on the last 30 percent. The figure is optimistic because training and test frames come from the same recording. | `docs/results/camera_same_session.txt` |
+| Webcam pipeline to speech, replayed | Recorded webcam frames (the held-out last 30 percent of each recording) fed through features, classifier, letter assembly and speech spelled "CAB LAB BAY CLAY" correctly: 4 of 4 words, 13 of 13 letters. This is a replay, not live signing. | `docs/results/live_demo_replay.txt`, `scripts/live_demo.py` |
 
 ## What does not work
 
 - **There is no glove.** No sensors are wired, the board was never flashed successfully, and no glove firmware has been written. Nothing here has run on glove hardware. See `docs/hardware-status.md`.
 - **The webcam model fails on a public dataset, mainly because of a data format mismatch.** On 2,015 samples from a public dataset recorded by other people on other cameras, it scored 0.199. That is the same as guessing one of five letters at random. The model was trained on 3-D hand points in meters. The public files store 2-D points measured as a share of the image. When our own hand was read in the 2-D format, its finger values moved to within 0.03 to 0.04 of the public values, closing 80 percent of the gap. This was measured on letters A and B only, one session each. So the low score mainly reflects the format mismatch. Whether the model works on other people once both sides use the same format has not been tested. A two-letter attempt (A and B only, the letters with 2-D recordings) scored 804 of 804 in both formats, which does not settle it (`docs/results/two_letter_2d_test.txt`). See `docs/results/public_landmarks_eval.md` and `docs/results/coordinate_comparison.txt`.
-- **The live webcam is not connected to speech.** The webcam sensor and the webcam model both work on their own, but no script yet runs webcam to classifier to speech live. The speaking demo uses invented data.
+- **Live webcam to speech has not been run with a person signing.** `scripts/live_demo.py` connects the webcam to the classifier, letter assembly and speech. It has only been run on replayed recordings, which are easier than live signing because each letter is held for 3 seconds.
 - **Results on invented data say nothing about real signing.** The invented letter shapes are estimates, not measurements.
 - **Five letters only.** A, B, C, L and Y. Words can only be spelled from these. A double letter is fragile: "BALL" came out as "BAL" in 1 of 10 runs (`docs/results/double_letter_ball.txt`).
 - **Small amount of data.** About 10 seconds per letter, one person, one room, one day. C has 30 seconds.
@@ -76,6 +77,8 @@ These need the hand tracking model (7.8 MB, see `data/README.md`) and camera per
 | `scripts/collect.py A` | Records 10 seconds of one letter for training. |
 | `.venv/bin/python -m signtalk.model.train_camera` | Trains on the recordings and prints a confusion table. |
 | `scripts/eval_public_landmarks.py` | Tests the webcam model on the public dataset. |
+| `scripts/live_demo.py` | Live: sign letters at the webcam and hear the words. Press q to stop. |
+| `scripts/live_demo.py --replay "CAB" --mute` | Same pipeline on recorded webcam frames, no camera needed. |
 
 ## Documents
 
