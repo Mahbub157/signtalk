@@ -18,6 +18,12 @@ Run from the repository root:
     .venv/bin/python scripts/demo.py
     .venv/bin/python scripts/demo.py --text "BAY CAB"
     .venv/bin/python scripts/demo.py --fast --mute     (no waiting, no sound)
+    .venv/bin/python scripts/demo.py --audio-dir out   (save speech to files)
+
+--audio-dir writes each spoken word to its own audio file with `say -o`
+instead of playing it, plus timeline.json giving the wall-clock time each
+word was spoken. macOS screen recording does not capture system audio, so
+these files are used to add the speech to a recorded video afterwards.
 
 If no trained model exists yet, the demo trains one first (about 10 seconds).
 """
@@ -25,6 +31,7 @@ If no trained model exists yet, the demo trains one first (about 10 seconds).
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 from collections import deque
@@ -57,7 +64,12 @@ def main() -> None:
     parser.add_argument("--fast", action="store_true", help="do not wait in real time")
     parser.add_argument("--mute", action="store_true", help="print words instead of speaking them")
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--audio-dir", type=Path, default=None,
+                        help="write each spoken word to an audio file here instead of playing it")
     args = parser.parse_args()
+    timeline: list[dict] = []
+    if args.audio_dir:
+        args.audio_dir.mkdir(parents=True, exist_ok=True)
 
     words = args.text.upper().split()
     bad = sorted({c for w in words for c in w if c not in PROTOTYPES})
@@ -74,8 +86,12 @@ def main() -> None:
     def on_word(word: str) -> None:
         nonlocal speaking
         spoken.append(word)
-        print(f'   word: "{word}"' + ("" if args.mute else "  (speaking)"))
-        if not args.mute:
+        print(f'   word: "{word}"' + ("" if args.mute else "  (speaking)"), flush=True)
+        if args.audio_dir and not args.mute:
+            path = args.audio_dir / f"{len(spoken):02d}_{word.lower()}.aiff"
+            timeline.append({"word": word, "file": path.name, "wall_time": time.time()})
+            speak(word.lower(), output_file=str(path))
+        elif not args.mute:
             if speaking is not None:
                 speaking.wait()  # do not talk over the previous word
             speaking = speak(word.lower(), wait=False)
@@ -123,6 +139,8 @@ def main() -> None:
     print(f"\nSigned: {' '.join(words)}")
     print(f"Spoken: {' '.join(spoken)}")
     print(f"Frames processed: {frames_seen}")
+    if args.audio_dir:
+        (args.audio_dir / "timeline.json").write_text(json.dumps(timeline, indent=2) + "\n")
 
 
 if __name__ == "__main__":
