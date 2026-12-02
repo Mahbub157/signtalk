@@ -177,6 +177,9 @@ class CameraSource(SensorSource):
         landmarker_path: Where the MediaPipe hand model file is.
         on_image: Optional function called with each camera image and the
             hand points (or None). Used to show a preview window.
+        min_confidence: How sure MediaPipe must be, from 0 to 1, before it
+            reports a hand and keeps tracking it. MediaPipe's default is 0.5.
+            Lower values find more hands and more false ones.
     """
 
     name = "camera"
@@ -187,10 +190,12 @@ class CameraSource(SensorSource):
         camera_index: int = 0,
         landmarker_path: str | Path = DEFAULT_LANDMARKER_PATH,
         on_image=None,
+        min_confidence: float = 0.5,
     ) -> None:
         self.camera_index = camera_index
         self.landmarker_path = Path(landmarker_path)
         self.on_image = on_image
+        self.min_confidence = min_confidence
         if not self.landmarker_path.exists():
             raise FileNotFoundError(
                 f"Hand model not found at {self.landmarker_path}. Download it with:\n"
@@ -215,6 +220,9 @@ class CameraSource(SensorSource):
             base_options=BaseOptions(model_asset_path=str(self.landmarker_path)),
             running_mode=vision.RunningMode.VIDEO,
             num_hands=1,
+            min_hand_detection_confidence=self.min_confidence,
+            min_hand_presence_confidence=self.min_confidence,
+            min_tracking_confidence=self.min_confidence,
         )
         landmarker = vision.HandLandmarker.create_from_options(options)
         start = time.monotonic()
