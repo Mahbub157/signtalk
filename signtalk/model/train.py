@@ -7,7 +7,8 @@ What it does, in order:
    printed at the end is measured on data it has not memorised.
 3. Turns both streams into feature windows (see features.py) and
    normalizes them using statistics from the training data only.
-4. Trains a random forest, a standard and well-understood classifier.
+4. Trains a random forest of 100 decision trees (scikit-learn
+   RandomForestClassifier).
 5. Prints overall accuracy, a per-letter breakdown and a confusion table.
 6. Saves the model to data/models/ so the classifier can load it later.
 

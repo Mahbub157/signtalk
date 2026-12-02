@@ -164,3 +164,30 @@ SignTalk was entered in Venture4Impact 2026 and holds a $1,918 Sears think[box] 
 - Never force push. Never rewrite history (no `--amend` on pushed commits, no rebase, no `reset --hard`).
 - If a push fails, report the error to Mahbub rather than working around it.
 - Use `.venv/bin/python` (at the repository root) for everything. Never use the system Python.
+
+---
+
+## Writing standards
+
+These rules apply to README.md, every docstring, and everything in `docs/`.
+
+**Banned:**
+- Em dashes.
+- Emoji.
+- The words "leverage", "seamless", "robust", "cutting-edge", "empower", "revolutionize", "state-of-the-art", "unlock" and "harness".
+- Any sentence that opens with "In today's world" or a similar scene-setting phrase.
+- Lists of three adjectives.
+
+**Required:**
+- Short declarative sentences.
+- Specific numbers instead of adjectives. Write "92 percent on 400 held-out frames", not "high accuracy".
+- Name what does not work as plainly as what does.
+- Every claim must be traceable to something in the repository: a file, a script output or a commit.
+
+**README.md** is read by non-engineers evaluating a venture, not only by developers. It states these four things, in this order:
+1. What the project is.
+2. What currently runs.
+3. What does not.
+4. How to run the demo.
+
+Nothing aspirational.
