@@ -158,7 +158,7 @@ SignTalk was entered in Venture4Impact 2026 and holds a $1,918 Sears think[box] 
 
 ## Git automation
 
-- The git repository root is `/Volumes/Workspace/signtalk` (the folder above this one). Run every git and gh command from there.
+- The git repository root is `/Volumes/Workspace/signtalk`, the same folder as this file. Run every git and gh command from there.
 - After each completed build step, without being asked, run `git add -A`, commit with a message that says what changed and what is still unverified, then `git push`.
 - On the first push, create the remote with `gh repo create signtalk --public --source=. --remote=origin --push`.
 - Never force push. Never rewrite history (no `--amend` on pushed commits, no rebase, no `reset --hard`).
