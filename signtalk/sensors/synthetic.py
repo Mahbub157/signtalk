@@ -146,18 +146,50 @@ class SyntheticSource(SensorSource):
         hand moves between two letters. Labels exist only because the data is
         synthetic. A real sensor will not know what letter is being signed.
         """
+        yield from self._run(self._random_letters(), start_time=0.0)
+
+    def scripted_labelled_frames(
+        self, letters: str | list[str], start_time: float = 0.0
+    ) -> Iterator[tuple[SensorFrame, str]]:
+        """Yield (frame, label) pairs that sign `letters` in order, then stop.
+
+        Each letter is held, then blended into the next, the same way as
+        labelled_frames(). Used to feed a known spelling through the pipeline.
+        Timestamps start at `start_time` seconds.
+        """
+        letters = list(letters)
+        unknown = [l for l in letters if l not in PROTOTYPES]
+        if unknown:
+            raise ValueError(f"No prototype for letters: {unknown}")
+        if not letters:
+            return
+        yield from self._run(iter(letters), start_time=start_time)
+
+    def _random_letters(self) -> Iterator[str]:
+        """Endless random letters, never the same letter twice in a row."""
+        current = self._rng.choice(self.letters)
+        while True:
+            yield current
+            current = self._rng.choice([l for l in self.letters if l != current])
+
+    def _run(
+        self, letters: Iterator[str], start_time: float
+    ) -> Iterator[tuple[SensorFrame, str]]:
+        """Hold each letter from `letters`, blending smoothly into the next."""
         dt = 1.0 / self.sample_rate_hz
         index = 0
-        current = self._rng.choice(self.letters)
+        current = next(letters)
 
         while True:
             # Hold the current letter.
             for _ in range(self.hold_frames):
-                yield self._emit(index * dt, PROTOTYPES[current], 0.0, current)
+                yield self._emit(start_time + index * dt, PROTOTYPES[current], 0.0, current)
                 index += 1
 
-            # Pick a different next letter and blend toward it.
-            nxt = self._rng.choice([l for l in self.letters if l != current])
+            # Blend toward the next letter, or stop if there is none.
+            nxt = next(letters, None)
+            if nxt is None:
+                return
             start, end = PROTOTYPES[current], PROTOTYPES[nxt]
             for step in range(1, self.transition_frames + 1):
                 t = step / (self.transition_frames + 1)
@@ -166,7 +198,7 @@ class SyntheticSource(SensorSource):
                 # Rate of change of the blend weight. Peaks mid-transition,
                 # which is when a real hand would be rotating fastest.
                 speed = math.sin(math.pi * t)
-                yield self._emit(index * dt, blended, speed, TRANSITION_LABEL)
+                yield self._emit(start_time + index * dt, blended, speed, TRANSITION_LABEL)
                 index += 1
             current = nxt
 
