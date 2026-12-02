@@ -1,0 +1,22 @@
+Two-letter test: train on 3-D points vs 2-D points, test on public data.
+Webcam stand-in, not glove data. Letters A and B only; chance level is 0.50.
+Training data: one person, one session per letter, data/camera_landmarks/.
+Public test data: 804 samples of A and B from borisgraudt/asl-alphabet-hand-landmarks (CC0), each frame repeated 10 times.
+
+Model trained on 3-D world points: same-session time split 1.000 on 30 windows of our own hand.
+  Public data, public hands treated as right hands: 1.000 (804 of 804; A 404 of 404, B 400 of 400)
+  Public data, public hands treated as left hands: 1.000 (804 of 804; A 404 of 404, B 400 of 400)
+
+Model trained on 2-D image points: same-session time split 1.000 on 30 windows of our own hand.
+  Public data, public hands treated as right hands: 1.000 (804 of 804; A 404 of 404, B 400 of 400)
+  Public data, public hands treated as left hands: 1.000 (804 of 804; A 404 of 404, B 400 of 400)
+
+Reading: both models separate public A from public B in every setting. The test
+cannot tell the two formats apart, because a fist and an open hand differ in every
+format. It also cannot reproduce the five-letter failure: the five-letter 3-D model
+answered TRANSITION for all 404 public A samples (docs/results/public_landmarks_eval.md),
+and these two-letter models have no TRANSITION answer. Whether training in 2-D fixes
+the five-letter result needs 2-D recordings of C, L, Y and TRANSITION, which do not exist.
+
+Limits: two letters, one person, one short session per letter. Chance is 0.50.
+This does not show how a five-letter model would do in 2-D.
