@@ -47,6 +47,14 @@ Not verified:
     reached 7 rad/s and include tracking jitter. The contact channel read 1
     during the fist. Accuracy on real signing has not been measured.
 
+    The 40 percent in that run came from the hand moving in and out of view
+    and making a fist, not from the setup. scripts/camera_diagnostic.py,
+    run the same day with one open hand held still: hand found in 299 of
+    299 images (100 percent) at 30 per second, at both confidence 0.5 and
+    0.3. Brightness 136 of 255, sharpness 144, hand 18 percent of the
+    image, no backlighting. Fists and fast movement remain the likely
+    cause of missed frames.
+
     macOS camera permission: the app that runs Python (for example
     Terminal) must be allowed in System Settings > Privacy & Security >
     Camera, and then restarted.
