@@ -2,3 +2,7 @@
 #   .venv/bin/python -m pip install -r requirements.txt
 numpy>=2.5,<3
 scikit-learn>=1.9,<2
+# Camera stand-in sensor only (signtalk/sensors/camera.py). The rest of
+# SignTalk runs without these.
+mediapipe>=1.2,<2
+opencv-contrib-python>=5.1,<6
