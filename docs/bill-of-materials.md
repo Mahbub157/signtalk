@@ -4,16 +4,17 @@ Last updated 2 December 2026. Funding: a $1,918 Sears think[box] Student Project
 
 ## Hardware received
 
-| Item | Quantity | Supplier | Cost | Status |
-|---|---|---|---|---|
-| ESP32-S3 Sense board | not recorded | not recorded | not recorded | Received. Never flashed successfully. |
-| Starter kits | not recorded | not recorded | not recorded | Received. Contents not recorded. |
+| Item | Quantity | Supplier | Status |
+|---|---|---|---|
+| ESP32-S3 Sense board | 1 | think[box] | Received. Connected to a computer. Never flashed. |
+| Basic Starter Kit for ESP32 | 1 | think[box] | Received. Not used. |
+| Seeed Studio XIAO Starter Kit | 1 | think[box] | Received. Not used. |
 
-"Not recorded" means the figure is not in this repository yet. It should be filled in from purchase records.
+The $50 think[box] materials credit was not spent.
 
 ## Hardware planned for the glove
 
-These parts follow from the 12-channel layout in `docs/architecture.md`. Whether any were purchased is not recorded in this repository. None has been wired or tested.
+These parts follow from the 12-channel layout in `docs/architecture.md`. None was purchased. The layout is a design intent, not a built device.
 
 | Part | Quantity | Channels | Purpose |
 |---|---|---|---|

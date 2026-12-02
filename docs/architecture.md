@@ -24,7 +24,7 @@ Every sensor turns its raw signal into the same shape of data: a `SensorFrame` h
 
 ## The 12 channels
 
-The channel layout is the planned glove's: 5 flex sensors, a 6-axis IMU and 1 contact sensor. Each stand-in sensor fills the same 12 slots its own way.
+The channel layout is the planned glove's: 5 flex sensors, a 6-axis IMU and 1 contact sensor. It is a design intent, not a built device. None of these sensors was purchased. Each stand-in sensor fills the same 12 slots its own way.
 
 | Index | Channel | Planned glove sensor | Synthetic sensor | Webcam stand-in |
 |---|---|---|---|---|

@@ -6,16 +6,21 @@ Written from what happened, including what failed. Last updated 2 December 2026.
 
 | Item | Status |
 |---|---|
-| ESP32-S3 Sense board | Received. Never flashed successfully. |
-| Starter kits | Received. Not used to build the glove. |
-| Flex sensors, IMU, contact sensor | Not wired to any board. |
+| ESP32-S3 Sense board | Received from think[box]. Box opened, board connected to a computer. Never flashed. |
+| Basic Starter Kit for ESP32 | Received from think[box]. Not used to build the glove. |
+| Seeed Studio XIAO Starter Kit | Received from think[box]. Not used to build the glove. |
+| Flex sensors, IMU, contact switch | Never purchased. Planned only. |
+| think[box] materials credit, $50 | Not spent. |
 | Firmware | Not written. The planned `firmware/` folder does not exist. |
 | Glove sensor code (`signtalk/sensors/glove.py`) | Not written. |
 | Data recorded from a glove | None. |
 
-The hardware collaborator left the project before any sensor was wired. No reading has ever been taken from a glove. No code in this repository has run on glove hardware.
+No sensor was bought, so none was wired. No reading has ever been taken from a glove. No code in this repository has run on glove hardware. The 12-channel layout in `docs/architecture.md` is a design intent, not a built device.
 
-Not recorded in this repository: what was tried when flashing the board, the error that resulted, and the contents of the starter kits. These should be added by the project lead.
+Causes:
+
+- The laptop available during the semester could not be used for development. A replacement was bought the week of 1 December 2026.
+- The hardware collaborator left the project.
 
 ## Webcam stand-in: working
 
