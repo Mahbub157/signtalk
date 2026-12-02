@@ -1,0 +1,38 @@
+Camera data. The webcam is a stand-in for the glove, not glove data.
+Sessions used: 8. Window 10 frames, step 5. Split: first 70% of each session trains, last 30% tests.
+
+Per-class counts (windows: available -> used after balancing)
+label       sessions  frames           train          test
+A                  1     300       41 -> 39       15 -> 14  
+B                  1     300       41 -> 39       15 -> 14  
+C                  3     900      123 -> 39       45 -> 14  
+L                  1     286       39 -> 39       14 -> 14  
+TRANSITION         1    1796      250 -> 39      104 -> 14  
+Y                  1     300       41 -> 39       15 -> 14  
+
+Accuracy (same-session time split): 0.988 on 84 test windows
+This is a same-session time split. It is optimistic: training and test frames come from the same recording (same person, lighting and hand position, seconds apart). It does not measure accuracy on a new session or a new person.
+
+              precision    recall  f1-score   support
+
+           A      1.000     1.000     1.000        14
+           B      1.000     1.000     1.000        14
+           C      0.933     1.000     0.966        14
+           L      1.000     1.000     1.000        14
+  TRANSITION      1.000     0.929     0.963        14
+           Y      1.000     1.000     1.000        14
+
+    accuracy                          0.988        84
+   macro avg      0.989     0.988     0.988        84
+weighted avg      0.989     0.988     0.988        84
+
+Confusion table (rows = true label, columns = predicted):
+                 A      B      C      L  TRANS      Y
+A               14      0      0      0      0      0
+B                0     14      0      0      0      0
+C                0      0     14      0      0      0
+L                0      0      0     14      0      0
+TRANSITION       0      0      1      0     13      0
+Y                0      0      0      0      0     14
+
+Model written to a verification copy. Its predictions match data/models/camera_gesture_model.joblib exactly.

@@ -1,0 +1,20 @@
+Model trained on: synthetic.  Confidence floor 0.6, stable predictions 3, word timeout 1.0 s
+(T = TRANSITION, the hand moving between letters)
+
+Signed "CAB"
+  raw predictions (21, 3 below floor): C x6, T x2, A x6, T x1, B x6
+  committed letters: C A B
+  word ended by timeout at 3.2 s: "CAB"
+
+Signed "CLAY"
+  raw predictions (29, 3 below floor): C x5, T x2, L x7, T x2, A x5, T x2, Y x6
+  committed letters: C L A Y
+  word ended by timeout at 8.3 s: "CLAY"
+
+Signed "BAY"
+  raw predictions (21, 1 below floor): B x6, T x1, A x7, T x2, Y x5
+  committed letters: B A Y
+  word ended by timeout at 12.4 s: "BAY"
+
+Signed:    CAB CLAY BAY
+Assembled: CAB CLAY BAY

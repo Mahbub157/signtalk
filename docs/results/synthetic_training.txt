@@ -1,0 +1,29 @@
+Training windows: 2999   Test windows: 599
+Window: 10 frames, step 5, 48 features
+Data source: synthetic (not real sensor data)
+
+Test accuracy: 0.871
+
+              precision    recall  f1-score   support
+
+           A      0.930     0.930     0.930       114
+           B      0.910     0.900     0.905        90
+           C      0.915     0.962     0.938        78
+           L      0.892     0.892     0.892        65
+  TRANSITION      0.742     0.747     0.744       150
+           Y      0.918     0.882     0.900       102
+
+    accuracy                          0.871       599
+   macro avg      0.884     0.885     0.885       599
+weighted avg      0.872     0.871     0.871       599
+
+Confusion table (rows = true label, columns = predicted):
+                 A      B      C      L  TRANS      Y
+A              106      0      0      0      8      0
+B                0     81      0      0      9      0
+C                0      0     75      0      3      0
+L                0      0      0     58      7      0
+TRANSITION       8      8      7      7    112      8
+Y                0      0      0      0     12     90
+
+Model written to a verification copy. Its predictions match data/models/gesture_model.joblib exactly.

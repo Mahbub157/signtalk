@@ -1,0 +1,15 @@
+Camera recording sessions, 2 December 2026, made with scripts/collect.py.
+The webcam is a stand-in for the glove. One person, one MacBook webcam, one room.
+
+session                            images  hand  share  contact=1   mean flex thumb index middle ring pinky
+A_20261202-150647.csv                 300   300   100%          0   0.18 0.92 1.00 0.99 0.90
+B_20261202-150807.csv                 300   300   100%          0   0.45 0.32 0.27 0.19 0.22
+C_20261202-150906.csv                 300   300   100%          0   0.44 0.45 0.38 0.35 0.30
+C_20261202-151051.csv                 300   300   100%          0   0.47 0.51 0.50 0.42 0.36
+C_20261202-151119.csv                 300   300   100%          0   0.39 0.54 0.52 0.46 0.40
+L_20261202-151228.csv                 286   286   100%          0   0.31 0.34 1.00 1.00 0.89
+TRANSITION_20261202-152306.csv       1796  1796   100%        251   0.33 0.56 0.78 0.71 0.51
+Y_20261202-151418.csv                 300   300   100%          0   0.25 0.89 1.00 0.79 0.25
+
+Total: 3882 frames with a hand out of 3882 camera images.
+contact=1 is the number of frames where the thumb tip was within 2.5 cm of the index finger.

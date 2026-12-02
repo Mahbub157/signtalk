@@ -1,0 +1,13 @@
+SignTalk demo. Sensor: SYNTHETIC (not a glove, no hardware involved).
+Model trained on: synthetic data.  Signing: CAB CLAY BAY
+
+Signing CAB: C A B
+   word: "CAB"
+Signing CLAY: C L A Y
+   word: "CLAY"
+Signing BAY: B A Y
+   word: "BAY"
+
+Signed: CAB CLAY BAY
+Spoken: CAB CLAY BAY
+Frames processed: 370
