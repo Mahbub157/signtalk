@@ -35,10 +35,22 @@ Why these five gestures:
     as M, N, S and T were left out because they differ mainly in where the
     thumb sits inside a fist, which flex sensors cannot see.
 
+    Camera recordings on 2 December 2026 showed C closer to B than planned:
+    a flat hand reads about 0.2 to 0.3 per finger and a C about 0.4 to 0.5,
+    not 0.5 apart. See data/camera/C for three C sessions.
+
+The sixth label, TRANSITION:
+    The moments between letters. Without examples of these, the model must
+    call every in-between hand shape one of the five letters. To record it,
+    move steadily from letter to letter (A to B to C to L to Y and around
+    again, in varied orders) without pausing on any letter. Pausing would
+    put letter shapes under the TRANSITION label.
+
 Run from the repository root, in Terminal (which needs camera permission):
 
     .venv/bin/python scripts/collect.py A
     .venv/bin/python scripts/collect.py B --seconds 15
+    .venv/bin/python scripts/collect.py TRANSITION --seconds 60
     .venv/bin/python scripts/collect.py Y --no-show
 """
 
@@ -65,6 +77,7 @@ GESTURES = {
     "C": "all fingers curved",
     "L": "index and thumb extended",
     "Y": "thumb and pinky extended",
+    "TRANSITION": "moving between letters without pausing on any",
 }
 COUNTDOWN_SECONDS = 3
 DEFAULT_SECONDS = 10.0
@@ -108,8 +121,9 @@ def record_session(
         else:
             if state["said"] != "rec":
                 state["said"] = "rec"
-                print(f"  Recording {label} for {seconds:g} s. Hold the gesture, move a little.",
-                      flush=True)
+                hint = ("Keep moving between letters, do not pause." if label == "TRANSITION"
+                        else "Hold the gesture, move a little.")
+                print(f"  Recording {label} for {seconds:g} s. {hint}", flush=True)
             state["images"] += 1
             banner = f"RECORDING {label}  {COUNTDOWN_SECONDS + seconds - elapsed:.0f} s"
         if show:

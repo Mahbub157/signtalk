@@ -27,7 +27,7 @@ The CSV has one row per camera image in which a hand was detected:
 | column | meaning |
 |---|---|
 | `timestamp` | seconds since the camera opened |
-| `label` | the gesture being held: A, B, C, L or Y |
+| `label` | the gesture being held: A, B, C, L or Y, or TRANSITION for movement between letters |
 | `flex_thumb` ... `flex_pinky` | finger bend, roughly 0 straight to 1 bent |
 | `accel_x`, `accel_y`, `accel_z` | image "down" relative to the hand |
 | `gyro_x`, `gyro_y`, `gyro_z` | hand rotation since the last frame, rad/s |
@@ -39,3 +39,10 @@ The channel order matches the planned glove. See
 The JSON records the session: label, length, camera images seen, frames
 with a hand, the share with a hand, images per second and the confidence
 setting.
+
+`.venv/bin/python -m signtalk.model.train_camera` trains on these files and
+saves `data/models/camera_gesture_model.joblib`. Its accuracy is a
+same-session time split (first 70 percent of each session trains, last 30
+percent tests). That figure is optimistic because training and test frames
+come from the same recording. It does not measure accuracy on a new session
+or a new person.
