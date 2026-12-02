@@ -14,6 +14,20 @@ trained models stay on the machine that made them.
   cd /Volumes/Workspace/signtalk && curl -L -o data/models/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
   ```
 
+## data/external/asl_alphabet_hand_landmarks/
+
+A public dataset used only for testing, never for training: "ASL Alphabet
+Hand Landmarks" by borisgraudt on Kaggle, version 1, licence CC0 1.0 (public
+domain). 10,508 single-frame MediaPipe hands across 26 letters, 6.0 MB zipped.
+Download and unpack it with:
+
+```bash
+cd /Volumes/Workspace/signtalk && mkdir -p data/external/asl_alphabet_hand_landmarks && curl -L -o data/external/asl_alphabet_hand_landmarks/dataset.zip https://www.kaggle.com/api/v1/datasets/download/borisgraudt/asl-alphabet-hand-landmarks && cd data/external/asl_alphabet_hand_landmarks && unzip -q dataset.zip
+```
+
+Then run `.venv/bin/python scripts/eval_public_landmarks.py`. Results go to
+`docs/results/`.
+
 ## data/camera/<label>/
 
 Written by `scripts/collect.py`. The webcam is a stand-in for the glove, so

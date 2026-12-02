@@ -1,0 +1,113 @@
+{
+  "test": "cross-subject test on public data",
+  "statement": "This is a cross-subject test on public data recorded by other people on other cameras. The model was trained only on one person's webcam recordings and never saw this dataset. Each public sample is a single frame, repeated 10 times to fill the model's 10-frame window.",
+  "date": "2026-12-02",
+  "dataset": "borisgraudt/asl-alphabet-hand-landmarks (Kaggle, version 1, CC0 1.0)",
+  "dataset_zip_sha256": "6314f5693f512d6ea193b76d2f88b0c0b62ccbb8909011839a66ad8348394685",
+  "model": "data/models/camera_gesture_model.joblib",
+  "model_sha256": "e08ba15a4f55df7aad383f85719efe9a614fd31177f6805260cd6188bbdeef6a",
+  "model_trained_on": "camera",
+  "window": "10 copies of one frame",
+  "letters": [
+    "A",
+    "B",
+    "C",
+    "L",
+    "Y"
+  ],
+  "samples": 2015,
+  "correct": 400,
+  "accuracy": 0.1985,
+  "chance_level": 0.2,
+  "mean_confidence": 0.5023,
+  "per_letter": {
+    "A": {
+      "samples": 404,
+      "correct": 0,
+      "recall": 0.0
+    },
+    "B": {
+      "samples": 400,
+      "correct": 400,
+      "recall": 1.0
+    },
+    "C": {
+      "samples": 403,
+      "correct": 0,
+      "recall": 0.0
+    },
+    "L": {
+      "samples": 405,
+      "correct": 0,
+      "recall": 0.0
+    },
+    "Y": {
+      "samples": 403,
+      "correct": 0,
+      "recall": 0.0
+    }
+  },
+  "confusion_columns": [
+    "A",
+    "B",
+    "C",
+    "L",
+    "Y",
+    "TRANSITION"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      404
+    ],
+    [
+      0,
+      400,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      319,
+      0,
+      0,
+      21,
+      63
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      405
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      403
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "control_own_frames_repeated": {
+    "frames": 626,
+    "correct": 626,
+    "accuracy": 1.0
+  }
+}
