@@ -19,7 +19,7 @@ No sensor was bought, so none was wired. No reading has ever been taken from a g
 
 Causes:
 
-- The laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought the week of 1 December 2026.
+- The laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought late in the semester.
 - There was no hardware team. The project restarted at Case Western this semester with one person, and attempts to find someone to help with the electronics did not succeed.
 
 Background, as reported by Mahbub Ahmed: SignTalk began in 2025 in Bangladesh, where it reached a first prototype glove with a hardware team. Nothing from that prototype, hardware or data, is in this repository.

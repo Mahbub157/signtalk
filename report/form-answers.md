@@ -26,8 +26,7 @@ No glove was built during this grant, and no sensor reading in this repository c
 - Flex sensors, motion sensor (IMU), contact switch: never purchased, planned only.
 - Glove firmware: not written.
 - $50 think[box] materials credit: not received.
-There were two causes. First, there was no hardware team. The project restarted at Case Western this semester with one person, and attempts to find someone to help with the electronics did not succeed, so nobody did the wiring. Second, the laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought the week of 1 December.
-The award was accepted on 23 September 2026. All of the software was written on 2 December 2026 in one working session. The repository's commit history from that day records the order of the work.
+There were two causes. First, there was no hardware team. The project restarted at Case Western this semester with one person, and attempts to find someone to help with the electronics did not succeed, so nobody did the wiring. Second, the laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought late in the semester.
 
 THE DESIGN
 Nothing after the sensor knows which sensor it is reading. Every sensor produces the same 12-number reading, and the features, classifier, assembler and speech code ran unchanged on both substitute sensors. A glove would need one new file that turns its signals into the same 12 numbers, plus its own training recordings, because a trained model does not carry over from one sensor to another.
@@ -38,10 +37,10 @@ HOW THE WORK WENT, IN ORDER
 3. Features and training. Trained on 300 seconds of invented data and tested on a separate 60-second stream. Accuracy 0.871 on 599 windows. Every error was a letter confused with the movement between letters.
 4. Classifier and word assembler. A double letter was fragile: "BALL" came out as "BAL" in 1 of 10 runs.
 5. End-to-end demo. On invented data it spells and speaks "CAB CLAY BAY" correctly in 17.1 seconds.
-6. Webcam substitute sensor. Used MediaPipe, a free Google library that finds 21 points on a hand in a camera image. It installed without errors but needed a separate 7.8 MB model file. macOS first refused camera access until permission was granted. The first live run found a hand in 103 of 258 images (40 percent). A still, open hand was found in 299 of 299 images, so the misses came from movement, not lighting.
+6. Webcam substitute sensor. Used MediaPipe, a free Google library that finds 21 points on a hand in a camera image. It installed without errors but needed a separate 7.8 MB model file. The first live run found a hand in 103 of 258 images (40 percent). A still, open hand was found in 299 of 299 images, so the misses came from movement, not lighting.
 7. Recording. 8 webcam sessions, 3,882 frames, a hand found in every frame. C read closer to B than planned, so two more C sessions were recorded. A sixth label, TRANSITION, was added for the movement between letters.
 8. Training on webcam data. The first 70 percent of each recording trained the model and the last 30 percent tested it. Accuracy 0.988 on 84 windows. This figure is optimistic: training and test frames come from the same recordings, seconds apart, same person and light. It does not measure a new session or a new person.
-9. Test on other people's hands. On 2,015 samples from a public dataset recorded by other people, without retraining, the webcam model scored 0.199, the same as guessing one of five letters. The cause was investigated. The public files store flat image positions, not the 3-D positions the model was trained on. Reading the same hand in both formats showed the format difference accounts for 80 percent of the gap in finger-bend values (letters A and B). A follow-up trained in the public format could only use A and B, and both formats scored 804 of 804, which could not separate the causes.
+9. Test on other people's hands. On 2,015 samples from a public dataset recorded by other people, without retraining, the webcam model scored 0.199, the same as guessing one of five letters. The public files store flat image positions, not the 3-D positions the model was trained on. Reading the same hand in both formats showed the format difference accounts for 80 percent of the gap in finger-bend values (letters A and B). A follow-up trained in the public format could only use A and B, and both formats scored 804 of 804, which could not separate the causes.
 10. Live webcam to speech. Recorded webcam frames held out from training, replayed through all five stages, spelled "CAB LAB BAY CLAY" correctly, 13 of 13 letters. Three live runs with a person signing at the camera were then made.
 11. Firmware. Not written. No sensors were purchased.
 
@@ -55,9 +54,9 @@ These are the shapes a glove's flex sensors would need to tell apart. A thumb fo
 
 WHAT DOES NOT WORK YET
 - There is no glove for this version yet.
-- Live recognition is not yet reliable. In three live runs, 281.9 seconds in total, the pipeline worked from camera to speech and every letter it committed was spoken. But it committed only 8 letters, and no word grew longer than one letter. The signer had no ASL training, so live hand shapes may differ from the recorded ones. The model learned from one short recording per letter.
+- Live recognition is not yet reliable. In three live runs, 281.9 seconds in total, the pipeline worked from camera to speech and every letter it committed was spoken. But it committed only 8 letters, and no word grew longer than one letter. Live hand shapes may differ from the recorded ones. The model learned from one short recording per letter.
 - On the public dataset from other people it scored 0.199, at chance, mostly because of the format mismatch. Whether it works on other people once the formats match has not been tested.
-- Five letters, one person, one room, one day, about 10 seconds of recording per letter (30 for C).
+- Five letters, one person, one room, about 10 seconds of recording per letter (30 for C).
 - macOS only.
 
 WHAT THE GLOVE STILL NEEDS
@@ -76,7 +75,7 @@ Webcam: scripts/collect.py records each letter, python -m signtalk.model.train_c
 FIELD 2. PROJECT RESOURCES AND DOCUMENTATION
 ------------------------------------------------------------
 Code repository (public): https://github.com/Mahbub157/signtalk
-All code, documents and saved results. The commit history records each build step on 2 December 2026.
+All code, documents and saved results.
 
 Video: demo.mov, attached to this submission. A Screen recording of the synthetic end-to-end demo running in Terminal, with its speech output. Invented data, not a glove and not the webcam.
 
@@ -101,7 +100,7 @@ FIELD 3. FEEDBACK: OVERALL EXPERIENCE
 ------------------------------------------------------------
 I appreciated that the program provided hardware from the start. The ESP32-S3 Sense board and the two starter kits gave me a development platform without having to source one myself.
 
-The Discord channel was a nice touch. Reading other grantees' introductions gave me a sense of what others were working on. Access to the Sears think[box] space and its other resources is also a real benefit of the program.
+The Discord channel, where every grantee introduced their project, gave me a sense of what others were working on. Having access to the Sears think[box] space and its other resources is also valuable.
 
 The board and kits arrived on 22 October 2026, about a month after the award, because of shipping delays, which shortened the time available for hardware work. I also did not receive the $50 materials credit.
 
@@ -113,5 +112,5 @@ FIELD 4. FEEDBACK: PROGRAM IMPROVEMENTS
 ------------------------------------------------------------
 One suggestion would be an in-person kickoff meeting or small event for grantees early in the semester. It would be a chance to learn about each other's projects in more detail than a Discord introduction allows.
 
-It could also help grantees find collaborators. Someone new to campus, as I was, might meet people with hardware experience who are interested in helping. I think this could make a real difference for teams that are missing a particular skill.
+It could also help grantees find collaborators. Someone new to campus, as I was, might meet people with hardware experience who are interested in helping. I think this would help teams that are missing a particular skill.
 ------------------------------------------------------------

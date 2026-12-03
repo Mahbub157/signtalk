@@ -1,6 +1,6 @@
 # Bill of materials
 
-Last updated 2 December 2026. Funding: a $1,918 Sears think[box] Student Project Fund award.
+Last updated 2 December 2026.
 
 ## Hardware received
 

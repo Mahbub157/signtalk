@@ -1,7 +1,7 @@
 Live webcam to speech, scripts/live_demo.py, 2 December 2026. Three runs.
 The webcam is a stand-in for the glove, not glove data. Model:
 data/models/camera_gesture_model.joblib (trained on one person's recordings).
-The person signing had no ASL training. The letters they intended were not
+The letters the signer intended were not
 recorded, so a recognition rate cannot be computed from these runs.
 Terminal output as pasted from Terminal. MediaPipe and TensorFlow Lite start-up
 log lines (INFO and W0000) and the shell prompt are removed; nothing else is changed.

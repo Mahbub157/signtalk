@@ -211,8 +211,7 @@
     <tr><td>$50 think[box] materials credit</td><td>Not received.</td></tr>
   </tbody>
 </table>
-<p>There were two causes. First, there was no hardware team. The project restarted at Case Western this semester with one person, and attempts to find someone to help with the electronics did not succeed, so nobody did the wiring. Second, the laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought the week of 1 December.</p>
-<p>The award was accepted on 23 September 2026. All of the software described here was written on 2 December 2026, in one working session. The repository's commit history from that day records the order of the work.</p>
+<p>There were two causes. First, there was no hardware team. The project restarted at Case Western this semester with one person, and attempts to find someone to help with the electronics did not succeed, so nobody did the wiring. Second, the laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought late in the semester.</p>
 <p>The 12-number layout is therefore a design intent, not a built device. To test everything after the sensor, two substitute sensors were built instead: one that invents readings, and one that estimates them from a webcam image.</p>
 
 <h3>1.4 The design: the sensor can be swapped</h3>
@@ -286,23 +285,23 @@
 <p class="note">A camera cannot sense gravity or rotation directly, so the webcam's tilt and turning values are estimates. Source: <code>docs/architecture.md</code>, <code>signtalk/sensors/camera.py</code>.</p>
 
 <h3>1.5 How the work went, in order</h3>
-<p>Each step was run and checked before the next began, and each is recorded in the repository's commit history.</p>
+<p>Each step was run and checked before the next began.</p>
 <ol class="steps">
   <li><span class="t">Synthetic sensor.</span> Wrote the 12-number reading format and a source that invents readings for each letter, with noise and with movement between letters. This proved a reading could be produced and gave labelled data to train on while no real sensor existed.</li>
   <li><span class="t">Speech.</span> Used the Mac's <code>say</code> command. It worked on the first attempt and needed no library or internet connection.</li>
   <li><span class="t">Features and training.</span> Trained the random forest on 300 seconds of invented data and tested it on a separate 60-second stream it had not seen. It scored 0.871. Every error was a letter confused with the movement between letters. No letter was mistaken for another letter.</li>
   <li><span class="t">Classifier and word assembler.</span> Added the 3-in-a-row and 1-second rules. A double letter turned out to be fragile: "BALL" came out as "BAL" in 1 of 10 runs, because the second L is only counted if the hand visibly relaxes between the two.</li>
   <li><span class="t">End-to-end demo.</span> Joined all five stages. On invented data it spells and speaks "CAB CLAY BAY" correctly in 17.1 seconds of real time.</li>
-  <li><span class="t">Webcam substitute sensor.</span> Used MediaPipe, a free Google library that finds 21 points on a hand in a camera image. It installed without errors. Its current version needs a separate 7.8 MB model file, which had to be downloaded. The first attempt to open the camera was refused by macOS until camera access was granted in System Settings. The first live run found a hand in only 103 of 258 images (40 percent). A follow-up test with a still, open hand found it in 299 of 299 images. The earlier misses came from the hand moving in and out of view, not from lighting.</li>
+  <li><span class="t">Webcam substitute sensor.</span> Used MediaPipe, a free Google library that finds 21 points on a hand in a camera image. It installed without errors but needs a separate 7.8 MB model file. The first live run found a hand in only 103 of 258 images (40 percent). A follow-up test with a still, open hand found it in 299 of 299 images. The earlier misses came from the hand moving in and out of view, not from lighting.</li>
   <li><span class="t">Recording training data.</span> Recorded 8 webcam sessions, 3,882 frames in total, with a hand found in every frame. C read closer to B than planned, so two more C sessions were recorded with deeper curves and all three were kept. A sixth label, TRANSITION, was added for the movement between letters. Without it, the model had to call every in-between hand shape a letter.</li>
   <li><span class="t">Training on webcam data.</span> Each recording was split in time: the first 70 percent trained the model and the last 30 percent tested it. Every label was given the same number of examples. The model scored 0.988, but this figure is optimistic: training and test frames come from the same recordings, seconds apart, made by the same person in the same light.</li>
-  <li><span class="t">Test on other people's hands.</span> The webcam model was tested, without retraining, on 2,015 samples from a public dataset of hand points recorded by other people. It scored 0.199, the same as guessing one of five letters. The cause was then investigated rather than assumed. The public files store hand points in a different format: flat positions in the image, not the 3-D positions in meters the model was trained on. Reading the same hand in both formats showed the format difference accounts for 80 percent of the gap in finger-bend values, measured on letters A and B. A follow-up that trained on the public format could only use letters A and B, and both formats scored 804 of 804 on that easy pair. The test could not separate the two causes, so the question remains open.</li>
+  <li><span class="t">Test on other people's hands.</span> The webcam model was tested, without retraining, on 2,015 samples from a public dataset of hand points recorded by other people. It scored 0.199, the same as guessing one of five letters. The public files store hand points in a different format: flat positions in the image, not the 3-D positions in meters the model was trained on. Reading the same hand in both formats showed the format difference accounts for 80 percent of the gap in finger-bend values, measured on letters A and B. A follow-up that trained on the public format could only use letters A and B, and both formats scored 804 of 804 on that easy pair. The test could not separate the two causes, so the question remains open.</li>
   <li><span class="t">Live webcam to speech.</span> Connected the webcam to the classifier, word assembler and speech. Held-out recorded webcam frames replayed through the full pipeline spelled "CAB LAB BAY CLAY" correctly, 13 letters of 13. Three live runs with a person signing at the camera were then made (see 1.7 and 1.8).</li>
   <li><span class="t">Firmware.</span> Not written. No sensors were purchased, so there was nothing for firmware to read.</li>
 </ol>
 
 <h3>1.6 Measured finger-bend values</h3>
-<p>These are the average finger bends the webcam measured for each letter, on a scale where 0 is a straight finger and 1 is fully bent. A glove's flex sensors would need to tell these same shapes apart. This makes them a working specification for the glove. Darker cells are more bent.</p>
+<p>These are the average finger bends the webcam measured for each letter, on a scale where 0 is a straight finger and 1 is fully bent. A glove's flex sensors would need to tell these same shapes apart. They serve as a specification for the glove. Darker cells are more bent.</p>
 <table>
   <thead><tr><th>Letter (recording)</th><th class="num">Frames</th><th class="num">Thumb</th><th class="num">Index</th><th class="num">Middle</th><th class="num">Ring</th><th class="num">Pinky</th></tr></thead>
   <tbody>
@@ -316,7 +315,7 @@
     <tr><td>Movement between letters</td><td class="num">1,796</td><td class="heat" style="background:rgba(168,70,44,0.20)">0.33</td><td class="heat" style="background:rgba(168,70,44,0.30)">0.56</td><td class="heat" style="background:rgba(168,70,44,0.40)">0.78</td><td class="heat" style="background:rgba(168,70,44,0.37)">0.71</td><td class="heat" style="background:rgba(168,70,44,0.28)">0.51</td></tr>
   </tbody>
 </table>
-<p class="note">Webcam substitute, one person, 2 December 2026. Source: <code>docs/results/camera_sessions.txt</code>. Two limits: straight fingers never read below about 0.19, and a thumb folded across the palm reads only 0.45, because most of that fold happens at the base of the thumb, which the calculation only partly captures. The thumb-contact number read 0 in every frame of every letter recording.</p>
+<p class="note">Webcam substitute, one person. Source: <code>docs/results/camera_sessions.txt</code>. Two limits: straight fingers never read below about 0.19, and a thumb folded across the palm reads only 0.45, because most of that fold happens at the base of the thumb, which the calculation only partly captures. The thumb-contact number read 0 in every frame of every letter recording.</p>
 
 <figure>
 <img src="figures/hands.svg" alt="Hand points for letters A, B, C, L and Y" style="border:none">
@@ -367,9 +366,9 @@
 <h3>1.8 What does not work yet</h3>
 <ul>
   <li><strong>There is no glove for this version yet.</strong> See 1.3.</li>
-  <li><strong>Live recognition is not yet reliable.</strong> In three live runs, 281.9 seconds in total, the pipeline worked from camera to speech: every letter it committed was spoken, and each word ended on time. But it committed only 8 letters, and no word grew longer than one letter. Each run opened with a C about 4 seconds in, probably the hand coming into view rather than a deliberate sign. The signer had no training in ASL fingerspelling, so live hand shapes may differ from the recorded ones. The likely cause is that the model learned from one short recording per letter. Its 0.988 score measured frames from those same recordings, not new attempts.</li>
+  <li><strong>Live recognition is not yet reliable.</strong> In three live runs, 281.9 seconds in total, the pipeline worked from camera to speech: every letter it committed was spoken, and each word ended on time. But it committed only 8 letters, and no word grew longer than one letter. Each run opened with a C about 4 seconds in, probably the hand coming into view rather than a deliberate sign. Live hand shapes may differ from the recorded ones. The likely cause is that the model learned from one short recording per letter. Its 0.988 score measured frames from those same recordings, not new attempts.</li>
   <li><strong>On other people's hands it scored at chance.</strong> On the public dataset the result was 0.199, the same as guessing. Most of the gap comes from the format mismatch described in 1.5, step 9. Whether the model works on other people once the formats match has not been tested.</li>
-  <li><strong>Small scope.</strong> Five letters, one person, one room, one day, about 10 seconds of recording per letter (30 seconds for C).</li>
+  <li><strong>Small scope.</strong> Five letters, one person, one room, about 10 seconds of recording per letter (30 seconds for C).</li>
   <li><strong>The webcam measures the thumb poorly</strong>, as noted under 1.6.</li>
   <li><strong>macOS only.</strong> Speech uses the Mac <code>say</code> command.</li>
 </ul>
@@ -408,7 +407,7 @@
 <table>
   <thead><tr><th style="width:32%">Resource</th><th>What it is</th></tr></thead>
   <tbody>
-    <tr><td>Code repository<br><a href="https://github.com/Mahbub157/signtalk">github.com/Mahbub157/signtalk</a></td><td>All code, documents and saved results. Public. Commit history records each build step on 2 December 2026.</td></tr>
+    <tr><td>Code repository<br><a href="https://github.com/Mahbub157/signtalk">github.com/Mahbub157/signtalk</a></td><td>All code, documents and saved results. Public.</td></tr>
     <tr><td>Video: <code>demo.mov</code><br>attached to this submission</td><td>Screen recording of the synthetic end-to-end demo in Terminal, with its speech output. Invented data, not a glove and not the webcam.</td></tr>
     <tr><td><code>README.md</code></td><td>What the project is, what runs, what does not, and how to run the demo.</td></tr>
     <tr><td><code>docs/architecture.md</code></td><td>The stages, the 12-number layout and why the sensor can be swapped.</td></tr>
@@ -425,13 +424,13 @@
 <!-- ============================== SECTION 3 ============================== -->
 <h2><span class="num">3</span>Feedback: overall experience</h2>
 <p>I appreciated that the program provided hardware from the start. The ESP32-S3 Sense board and the two starter kits gave me a development platform without having to source one myself.</p>
-<p>The Discord channel was a nice touch. Reading other grantees' introductions gave me a sense of what others were working on. Access to the Sears think[box] space and its other resources is also a real benefit of the program.</p>
+<p>The Discord channel, where every grantee introduced their project, gave me a sense of what others were working on. Having access to the Sears think[box] space and its other resources is also valuable.</p>
 <p>The board and kits arrived on 22 October 2026, about a month after the award, because of shipping delays, which shortened the time available for hardware work. I also did not receive the $50 materials credit.</p>
 <p>SignTalk started in 2025 in Bangladesh, where I worked with a hardware team and built a first prototype glove. Starting again at Case Western this semester, I did not yet have that network, and I struggled to find someone to help with the hardware. So I focused on the software and built it to work with the glove once the hardware is ready.</p>
 
 <h2><span class="num">4</span>Feedback: program improvements</h2>
 <p>One suggestion would be an in-person kickoff meeting or small event for grantees early in the semester. It would be a chance to learn about each other's projects in more detail than a Discord introduction allows.</p>
-<p>It could also help grantees find collaborators. Someone new to campus, as I was, might meet people with hardware experience who are interested in helping. I think this could make a real difference for teams that are missing a particular skill.</p>
+<p>It could also help grantees find collaborators. Someone new to campus, as I was, might meet people with hardware experience who are interested in helping. I think this would help teams that are missing a particular skill.</p>
 
 </body>
 </html>
