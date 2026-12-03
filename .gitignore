@@ -4,3 +4,6 @@ __pycache__/
 data/*
 !data/README.md
 .DS_Store
+
+# Local working notes, not published
+CLAUDE.md
