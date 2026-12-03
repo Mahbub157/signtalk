@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SignTalk: Final Report, Sears think[box] Embedded AI Microgrant</title>
+<style>
+  @page {
+    size: Letter;
+    margin: 0.9in 0.95in 0.85in 0.95in;
+    @bottom-right {
+      content: counter(page);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 8pt;
+      color: #8a8a8a;
+    }
+    @bottom-left {
+      content: "SignTalk  \00B7  Final report";
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 8pt;
+      color: #8a8a8a;
+    }
+  }
+  @page :first {
+    @bottom-right { content: none; }
+    @bottom-left { content: none; }
+  }
+
+  :root {
+    --ink: #1c1c1c;
+    --muted: #6b6b6b;
+    --rule: #cfcfcf;
+    --accent: #a8462c;
+  }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: Charter, "Iowan Old Style", Georgia, serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 6.6in;
+    margin: 0 auto;
+  }
+  @media screen { body { padding: 48px 24px 96px; } }
+
+  h1, h2, h3, .label, table, figcaption, .meta, .kicker, .placeholder-tag {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 30pt; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 6pt; line-height: 1.1; }
+  h2 {
+    font-size: 15pt; font-weight: 600; margin: 34pt 0 10pt;
+    padding-top: 10pt; border-top: 0.75pt solid var(--ink);
+    break-after: avoid; page-break-after: avoid;
+  }
+  h2 .num { color: var(--muted); font-weight: 400; margin-right: 8pt; }
+  h3 {
+    font-size: 10.5pt; font-weight: 600; margin: 20pt 0 4pt;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    break-after: avoid; page-break-after: avoid;
+  }
+  h3 + p, h3 + ul, h3 + table, h3 + figure { break-before: avoid; }
+  p { margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  code { font-family: Menlo, monospace; font-size: 8.6pt; }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); }
+
+  .cover { height: 8.9in; display: flex; flex-direction: column; break-after: page; }
+  .kicker { font-size: 9pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.4in; }
+  .subtitle { font-size: 14pt; color: var(--muted); margin: 0 0 30pt; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300; }
+  .lede { font-size: 12.5pt; line-height: 1.5; max-width: 5.6in; }
+  .meta { margin-top: auto; font-size: 9pt; color: var(--muted); border-top: 0.5pt solid var(--rule); padding-top: 10pt; display: flex; justify-content: space-between; }
+
+  .figures { display: flex; gap: 0; margin: 24pt 0 8pt; border-top: 0.5pt solid var(--rule); border-bottom: 0.5pt solid var(--rule); }
+  .figures div { flex: 1; padding: 12pt 12pt 12pt 0; }
+  .figures div + div { padding-left: 12pt; border-left: 0.5pt solid var(--rule); }
+  .figures .n { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 20pt; font-weight: 600; line-height: 1.1; }
+  .figures .d { font-size: 8.6pt; color: var(--muted); line-height: 1.35; margin-top: 4pt; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; line-height: 1.35; margin: 6pt 0 12pt; break-inside: avoid; }
+  table.breakable { break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  thead th { text-align: left; font-weight: 600; border-bottom: 0.75pt solid var(--ink); padding: 5pt 8pt 5pt 0; vertical-align: bottom; }
+  tbody td { border-bottom: 0.5pt solid var(--rule); padding: 4pt 8pt 4pt 0; vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 0.75pt solid var(--ink); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 10pt; }
+  tr.long { break-inside: avoid; }
+  .src { color: var(--muted); font-family: Menlo, monospace; font-size: 7.4pt; }
+
+  figure { margin: 14pt 0 16pt; break-inside: avoid; }
+  figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 6pt; line-height: 1.4; }
+  svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+  .note { font-size: 9.2pt; color: var(--muted); }
+  .accent { color: var(--accent); }
+
+  .placeholder { break-inside: avoid; border-top: 0.5pt solid var(--accent); border-bottom: 0.5pt solid var(--accent); padding: 10pt 0; margin: 8pt 0 14pt; }
+  .placeholder-tag { font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 6pt; }
+
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: step; position: relative; padding-left: 26pt; margin-bottom: 9pt; break-inside: avoid; }
+  .steps > li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9pt; font-weight: 600; color: var(--muted);
+  }
+  .steps .t { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 600; font-size: 9.6pt; }
+  .page-break { break-before: page; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <div class="kicker">Sears think[box] Embedded AI Microgrant &nbsp;/&nbsp; Final report</div>
+  <h1>SignTalk</h1>
+  <p class="subtitle">Software that turns hand shapes into spoken words</p>
+  <p class="lede">SignTalk is planned as a glove that reads fingerspelled letters and speaks them aloud, so that a Deaf or non-verbal person can be understood by someone who does not sign. This report covers the software. It runs end to end today: a sensor reading goes in, a spoken word comes out. It has been tested on two substitute sensors, invented data and a laptop webcam. The glove itself has not been built, and section 1.2 says why.</p>
+
+  <div class="figures">
+    <div><div class="n">5 stages</div><div class="d">sensor, features, classifier, word assembler, speech. All run on a Mac.</div></div>
+    <div><div class="n">13 of 13</div><div class="d">letters spelled correctly when recorded webcam frames were replayed through the full pipeline</div></div>
+    <div><div class="n">3,882</div><div class="d">webcam frames recorded of one person's hand: letters A, B, C, L and Y</div></div>
+  </div>
+
+  <div class="meta">
+    <span>Mahbub Ahmed &nbsp;/&nbsp; Case Western Reserve University</span>
+    <span>December 2026 &nbsp;/&nbsp; github.com/Mahbub157/signtalk</span>
+  </div>
+</section>
+
+<!-- ============================== SECTION 1 ============================== -->
+<h2><span class="num">1</span>Project summary</h2>
+
+<h3>1.1 What exists</h3>
+<p>SignTalk is written in Python and runs on a MacBook. Its five stages each do one job:</p>
+<ul>
+  <li><strong>Sensor.</strong> Produces 12 numbers per reading: how bent each finger is (5), how the hand is tilted (3), how fast it is turning (3), and whether the thumb touches the index finger (1). This is the layout planned for the glove.</li>
+  <li><strong>Features.</strong> Groups 10 consecutive readings into a window and summarises each of the 12 numbers by its average, spread, minimum and maximum: 48 numbers per window.</li>
+  <li><strong>Classifier.</strong> The machine-learning step. It is a random forest: 100 small decision trees that each vote for a letter. It outputs a letter and a confidence from 0 to 1, the share of trees that agreed.</li>
+  <li><strong>Word assembler.</strong> Turns a stream of letter guesses into words. A letter counts only after 3 agreeing guesses in a row, each at least 0.6 confident. One second with no letter ends the word.</li>
+  <li><strong>Speech.</strong> Speaks the word through the Mac's built-in <code>say</code> command. No internet connection and no paid service.</li>
+</ul>
+<p>Five letters are supported: A, B, C, L and Y. They were chosen because most pairs differ by a full bend of at least one finger, which flex sensors on a glove can detect. C is the exception: every finger is half bent, so it differs from the others by about half a bend. Letters such as M, N, S and T were left out because they differ mainly in where the thumb sits inside a fist.</p>
+
+<h3>1.2 Hardware status</h3>
+<p>No glove was built, and no sensor reading in this project came from a glove. Nothing in this report was tested on glove hardware.</p>
+<table>
+  <thead><tr><th style="width:38%">Item</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>ESP32-S3 Sense board, from think[box]</td><td>Received. Box opened. Connected to a computer. Never flashed (no program was loaded onto it).</td></tr>
+    <tr><td>Basic Starter Kit for ESP32, from think[box]</td><td>Received. Unused.</td></tr>
+    <tr><td>Seeed Studio XIAO Starter Kit, from think[box]</td><td>Received. Unused.</td></tr>
+    <tr><td>Flex sensors, motion sensor (IMU), contact switch</td><td>Never purchased. Planned only.</td></tr>
+    <tr><td>Glove firmware (the program that would run on the board)</td><td>Not written.</td></tr>
+    <tr><td>$50 think[box] materials credit</td><td>Not spent.</td></tr>
+  </tbody>
+</table>
+<p>There were two causes. The laptop available during the semester could not be used for development, and a replacement was not bought until the week of 1 December. The team member responsible for the electronics left the project, and nobody else attempted the wiring.</p>
+<p>The award was accepted on 23 September 2026. All of the software described here was written on 2 December 2026, in one working session. The repository's commit history from that day records the order of the work.</p>
+<p>The 12-number layout is therefore a design intent, not a built device. To test everything after the sensor, two substitute sensors were built instead: one that invents readings, and one that estimates them from a webcam image.</p>
+
+<h3>1.3 The design: the sensor can be swapped</h3>
+<p>The central decision is that nothing after the sensor knows which sensor it is reading. Every sensor produces the same 12-number reading. The features, classifier, assembler and speech code were written once and run unchanged on both substitute sensors. A glove would need one new file that turns its sensor signals into the same 12 numbers. It would also need its own training recordings, because a trained model does not carry over from one sensor to another.</p>
+
+<figure>
+<svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Three sensor sources feed one 12-number reading, which flows through features, classifier, word assembler and speech">
+  <g fill="none" stroke="#1c1c1c" stroke-width="1">
+    <!-- sources -->
+    <rect x="10" y="20" width="150" height="46"/>
+    <rect x="10" y="102" width="150" height="46"/>
+    <rect x="10" y="184" width="150" height="46" stroke="#a8462c" stroke-dasharray="4 3"/>
+    <!-- frame -->
+    <rect x="232" y="92" width="122" height="66"/>
+    <!-- connectors -->
+    <path d="M160 43 H196 V125"/>
+    <path d="M160 125 H226"/>
+    <path d="M160 207 H196 V125" stroke="#a8462c" stroke-dasharray="4 3"/>
+    <!-- pipeline -->
+    <rect x="392" y="20" width="120" height="34"/>
+    <rect x="392" y="80" width="120" height="34"/>
+    <rect x="392" y="140" width="120" height="34"/>
+    <rect x="392" y="200" width="120" height="34"/>
+    <path d="M354 125 H372 V37 H386"/>
+    <path d="M452 54 V74"/>
+    <path d="M452 114 V134"/>
+    <path d="M452 174 V194"/>
+    <path d="M512 217 H560"/>
+  </g>
+  <g fill="#1c1c1c">
+    <path d="M226 121 l6 4 -6 4z"/>
+    <path d="M386 33 l6 4 -6 4z"/>
+    <path d="M448 74 l4 6 4 -6z"/>
+    <path d="M448 134 l4 6 4 -6z"/>
+    <path d="M448 194 l4 6 4 -6z"/>
+    <path d="M560 213 l6 4 -6 4z"/>
+  </g>
+  <g font-size="11" fill="#1c1c1c">
+    <text x="22" y="40" font-weight="600">Synthetic</text>
+    <text x="22" y="56" font-size="9.5" fill="#6b6b6b">invented readings, built</text>
+    <text x="22" y="122" font-weight="600">Webcam</text>
+    <text x="22" y="138" font-size="9.5" fill="#6b6b6b">substitute sensor, built</text>
+    <text x="22" y="204" font-weight="600" fill="#a8462c">Glove</text>
+    <text x="22" y="220" font-size="9.5" fill="#a8462c">not built: the missing piece</text>
+
+    <text x="293" y="115" text-anchor="middle" font-weight="600">Reading</text>
+    <text x="293" y="131" text-anchor="middle" font-size="9.5" fill="#6b6b6b">12 numbers</text>
+    <text x="293" y="145" text-anchor="middle" font-size="9.5" fill="#6b6b6b">+ time + source</text>
+
+    <text x="452" y="41" text-anchor="middle">Features</text>
+    <text x="452" y="101" text-anchor="middle">Classifier</text>
+    <text x="452" y="161" text-anchor="middle">Word assembler</text>
+    <text x="452" y="221" text-anchor="middle">Speech</text>
+    <text x="572" y="221">"CAB"</text>
+  </g>
+  <line x1="378" y1="8" x2="378" y2="244" stroke="#cfcfcf" stroke-width="0.75"/>
+  <text x="384" y="248" font-size="8.5" fill="#6b6b6b">unchanged whichever sensor is connected</text>
+</svg>
+<figcaption>Figure 1. Three sources produce the same 12-number reading. Everything to the right of the reading is shared. The glove (dashed) is the only part not built.</figcaption>
+</figure>
+
+<table>
+  <thead><tr><th>Numbers</th><th>Planned glove sensor</th><th>Synthetic source</th><th>Webcam substitute</th></tr></thead>
+  <tbody>
+    <tr><td>1 to 5: finger bend</td><td>5 flex sensors</td><td>a fixed shape per letter plus random noise</td><td>sum of the bend angles of each finger's joints, from hand tracking</td></tr>
+    <tr><td>6 to 8: tilt</td><td>accelerometer</td><td>fixed per letter plus noise</td><td>direction of "down" in the image, relative to the hand</td></tr>
+    <tr><td>9 to 11: turning speed</td><td>gyroscope</td><td>rises while moving between letters</td><td>hand rotation between frames</td></tr>
+    <tr><td>12: thumb contact</td><td>contact switch</td><td>fixed per letter</td><td>thumb tip within 2.5 cm of the index finger</td></tr>
+  </tbody>
+</table>
+<p class="note">A camera cannot sense gravity or rotation directly, so the webcam's tilt and turning values are estimates. Source: <code>docs/architecture.md</code>, <code>signtalk/sensors/camera.py</code>.</p>
+
+<h3>1.4 How the work went, in order</h3>
+<p>Each step was run and checked before the next began, and each is recorded in the repository's commit history.</p>
+<ol class="steps">
+  <li><span class="t">Synthetic sensor.</span> Wrote the 12-number reading format and a source that invents readings for each letter, with noise and with movement between letters. This proved a reading could be produced and gave labelled data to train on while no real sensor existed.</li>
+  <li><span class="t">Speech.</span> Used the Mac's <code>say</code> command. It worked on the first attempt and needed no library or internet connection.</li>
+  <li><span class="t">Features and training.</span> Trained the random forest on 300 seconds of invented data and tested it on a separate 60-second stream it had not seen. It scored 0.871. Every error was a letter confused with the movement between letters. No letter was mistaken for another letter.</li>
+  <li><span class="t">Classifier and word assembler.</span> Added the 3-in-a-row and 1-second rules. A double letter turned out to be fragile: "BALL" came out as "BAL" in 1 of 10 runs, because the second L is only counted if the hand visibly relaxes between the two.</li>
+  <li><span class="t">End-to-end demo.</span> Joined all five stages. On invented data it spells and speaks "CAB CLAY BAY" correctly in 17.1 seconds of real time.</li>
+  <li><span class="t">Webcam substitute sensor.</span> Used MediaPipe, a free Google library that finds 21 points on a hand in a camera image. It installed without errors. Its current version needs a separate 7.8 MB model file, which had to be downloaded. The first attempt to open the camera was refused by macOS until camera access was granted in System Settings. The first live run found a hand in only 103 of 258 images (40 percent). A follow-up test with a still, open hand found it in 299 of 299 images. The earlier misses came from the hand moving in and out of view, not from lighting.</li>
+  <li><span class="t">Recording training data.</span> Recorded 8 webcam sessions, 3,882 frames in total, with a hand found in every frame. C read closer to B than planned, so two more C sessions were recorded with deeper curves and all three were kept. A sixth label, TRANSITION, was added for the movement between letters. Without it, the model had to call every in-between hand shape a letter.</li>
+  <li><span class="t">Training on webcam data.</span> Each recording was split in time: the first 70 percent trained the model and the last 30 percent tested it. Every label was given the same number of examples. The model scored 0.988, but this figure is optimistic: training and test frames come from the same recordings, seconds apart, made by the same person in the same light.</li>
+  <li><span class="t">Test on other people's hands.</span> The webcam model was tested, without retraining, on 2,015 samples from a public dataset of hand points recorded by other people. It scored 0.199, the same as guessing one of five letters. The cause was then investigated rather than assumed. The public files store hand points in a different format: flat positions in the image, not the 3-D positions in meters the model was trained on. Reading the same hand in both formats showed the format difference accounts for 80 percent of the gap in finger-bend values, measured on letters A and B. A follow-up that trained on the public format could only use letters A and B, and both formats scored 804 of 804 on that easy pair. The test could not separate the two causes, so the question remains open.</li>
+  <li><span class="t">Live webcam to speech.</span> Connected the webcam to the classifier, word assembler and speech. Held-out recorded webcam frames replayed through the full pipeline spelled "CAB LAB BAY CLAY" correctly, 13 letters of 13. Three live runs with a person signing at the camera were then made (see 1.7).</li>
+  <li><span class="t">Firmware.</span> Not written. No sensors were purchased, so there was nothing for firmware to read.</li>
+</ol>
+
+<h3>1.5 Measured finger-bend values</h3>
+<p>These are the average finger bends the webcam measured for each letter, on a scale where 0 is a straight finger and 1 is fully bent. A glove's flex sensors would need to tell these same shapes apart. This makes them a working specification for the glove.</p>
+<table>
+  <thead><tr><th>Letter (recording)</th><th class="num">Frames</th><th class="num">Thumb</th><th class="num">Index</th><th class="num">Middle</th><th class="num">Ring</th><th class="num">Pinky</th></tr></thead>
+  <tbody>
+    <tr><td>A, fist with thumb alongside</td><td class="num">300</td><td class="num">0.18</td><td class="num">0.92</td><td class="num">1.00</td><td class="num">0.99</td><td class="num">0.90</td></tr>
+    <tr><td>B, flat hand, thumb folded</td><td class="num">300</td><td class="num">0.45</td><td class="num">0.32</td><td class="num">0.27</td><td class="num">0.19</td><td class="num">0.22</td></tr>
+    <tr><td>C, curved hand (session 1)</td><td class="num">300</td><td class="num">0.44</td><td class="num">0.45</td><td class="num">0.38</td><td class="num">0.35</td><td class="num">0.30</td></tr>
+    <tr><td>C, curved hand (session 2)</td><td class="num">300</td><td class="num">0.47</td><td class="num">0.51</td><td class="num">0.50</td><td class="num">0.42</td><td class="num">0.36</td></tr>
+    <tr><td>C, curved hand (session 3)</td><td class="num">300</td><td class="num">0.39</td><td class="num">0.54</td><td class="num">0.52</td><td class="num">0.46</td><td class="num">0.40</td></tr>
+    <tr><td>L, thumb and index out</td><td class="num">286</td><td class="num">0.31</td><td class="num">0.34</td><td class="num">1.00</td><td class="num">1.00</td><td class="num">0.89</td></tr>
+    <tr><td>Y, thumb and pinky out</td><td class="num">300</td><td class="num">0.25</td><td class="num">0.89</td><td class="num">1.00</td><td class="num">0.79</td><td class="num">0.25</td></tr>
+    <tr><td>Movement between letters</td><td class="num">1,796</td><td class="num">0.33</td><td class="num">0.56</td><td class="num">0.78</td><td class="num">0.71</td><td class="num">0.51</td></tr>
+  </tbody>
+</table>
+<p class="note">Webcam substitute, one person, 2 December 2026. Source: <code>docs/results/camera_sessions.txt</code>. Two limits: straight fingers never read below about 0.19, and a thumb folded across the palm reads only 0.45, because most of that fold happens at the base of the thumb, which the calculation only partly captures. The thumb-contact number read 0 in every frame of every letter recording.</p>
+
+<h3>1.6 Results</h3>
+<p>Every measurement in this report, how it was obtained, and the file that holds it. Accuracy is the share of test examples labelled correctly, from 0 to 1.</p>
+<table class="breakable">
+  <thead><tr><th style="width:24%">Measurement</th><th style="width:15%">Result</th><th>How it was obtained</th><th style="width:20%">Source file</th></tr></thead>
+  <tbody>
+    <tr class="long"><td>Classifier, invented data</td><td>0.871 on 599 windows</td><td>Trained on 300 s of invented readings, tested on a separate 60 s stream. All errors were letter versus movement.</td><td class="src">synthetic_training.txt</td></tr>
+    <tr class="long"><td>End-to-end demo, invented data</td><td>3 of 3 words spoken correctly, 17.1 s</td><td>"CAB CLAY BAY" signed by the synthetic source in real time, 370 readings.</td><td class="src">demo_realtime.txt</td></tr>
+    <tr class="long"><td>Word assembler</td><td>21 guesses became 3 letters</td><td>Raw classifier guesses for "CAB" and the letters the assembler kept.</td><td class="src">spell_demo.txt</td></tr>
+    <tr class="long"><td>Double letter, invented data</td><td>"BALL" correct in 9 of 10 runs</td><td>Ten runs with different random noise. The failure gave "BAL".</td><td class="src">double_letter_ball.txt</td></tr>
+    <tr class="long"><td>Webcam hand finding</td><td>299 of 299 images</td><td>Still, open hand, 30 images per second. A moving hand in the first run: 103 of 258.</td><td class="src">signtalk/sensors/ camera.py</td></tr>
+    <tr class="long"><td>Classifier, webcam, same person</td><td>0.988 on 84 windows</td><td>Held-out last 30 percent of the same recordings. <strong>Optimistic:</strong> same person, light and position, seconds apart. Does not measure a new session or person.</td><td class="src">camera_same_session.txt</td></tr>
+    <tr class="long"><td>Classifier, public data from other people</td><td>0.199 on 2,015 samples</td><td>Webcam model, not retrained. Chance level is 0.20. Mostly a format mismatch, see next row.</td><td class="src">public_landmarks_eval.md</td></tr>
+    <tr class="long"><td>Cause of the 0.199</td><td>80 percent of the gap</td><td>Same hand read in both point formats. Finger-bend gap to the public data: 0.31 in the training format, 0.06 in the public format. Letters A and B only.</td><td class="src">coordinate_comparison.txt</td></tr>
+    <tr class="long"><td>Training in the public format, A and B only</td><td>804 of 804 in both formats</td><td>Too easy to separate the formats. The five-letter question is open.</td><td class="src">two_letter_2d_test.txt</td></tr>
+    <tr class="long"><td>Webcam pipeline to speech, replayed</td><td>13 of 13 letters, 4 of 4 words</td><td>Held-out recorded webcam frames fed through all five stages.</td><td class="src">live_demo_replay.txt</td></tr>
+    <tr class="long"><td>Webcam pipeline to speech, live</td><td>8 letters in 281.9 s, all spoken</td><td>Three live runs with a person signing at the webcam. Intended letters were not recorded, so no accuracy figure exists.</td><td class="src">live_demo_sessions.txt</td></tr>
+  </tbody>
+</table>
+<p class="note">Files are in <code>docs/results/</code> unless a path is given.</p>
+
+<h3>1.7 What does not work yet</h3>
+<ul>
+  <li><strong>There is no glove.</strong> See 1.2.</li>
+  <li><strong>Live recognition is not yet reliable.</strong> In three live runs, 281.9 seconds in total, the pipeline worked from camera to speech: every letter it committed was spoken, and each word ended on time. But it committed only 8 letters, and no word grew longer than one letter. Each run opened with a C about 4 seconds in, probably the hand coming into view rather than a deliberate sign. The signer had no training in ASL fingerspelling, so live hand shapes may differ from the recorded ones. The likely cause is that the model learned from one short recording per letter. Its 0.988 score measured frames from those same recordings, not new attempts.</li>
+  <li><strong>On other people's hands it scored at chance.</strong> On the public dataset the result was 0.199, the same as guessing. Most of the gap comes from the format mismatch described in 1.4, step 9. Whether the model works on other people once the formats match has not been tested.</li>
+  <li><strong>Small scope.</strong> Five letters, one person, one room, one day, about 10 seconds of recording per letter (30 seconds for C).</li>
+  <li><strong>The webcam measures the thumb poorly</strong>, as noted under 1.5.</li>
+  <li><strong>macOS only.</strong> Speech uses the Mac <code>say</code> command.</li>
+</ul>
+
+<h3>1.8 How to recreate it</h3>
+<p>On a Mac with Python 3.12, in Terminal:</p>
+<table>
+  <thead><tr><th style="width:52%">Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>git clone https://github.com/Mahbub157/signtalk.git</code></td><td>Downloads the code.</td></tr>
+    <tr><td><code>python3.12 -m venv .venv</code></td><td>Creates a private Python environment.</td></tr>
+    <tr><td><code>.venv/bin/python -m pip install -r requirements.txt</code></td><td>Installs NumPy, scikit-learn, MediaPipe and OpenCV.</td></tr>
+    <tr><td><code>.venv/bin/python scripts/demo.py</code></td><td>Synthetic end-to-end demo. Speaks "CAB CLAY BAY".</td></tr>
+    <tr><td><code>.venv/bin/python scripts/collect.py A</code></td><td>Records 10 seconds of a letter from the webcam. Repeat for B, C, L, Y and TRANSITION.</td></tr>
+    <tr><td><code>.venv/bin/python -m signtalk.model.train_camera</code></td><td>Trains the webcam model and prints its results.</td></tr>
+    <tr><td><code>.venv/bin/python scripts/live_demo.py</code></td><td>Live: sign at the webcam and hear the words.</td></tr>
+  </tbody>
+</table>
+<p class="note">The webcam scripts also need the 7.8 MB hand-tracking model file and camera permission for Terminal. Both steps are in <code>README.md</code> and <code>data/README.md</code>.</p>
+
+<div class="keep">
+<h3>1.9 What the glove still needs</h3>
+<ul>
+  <li>Buy 5 flex sensors, a 6-axis motion sensor and a contact switch, and wire them to the ESP32-S3 board.</li>
+  <li>Write firmware that sends the 12 numbers over USB.</li>
+  <li>Write <code>signtalk/sensors/glove.py</code> to read them. This is the one new software file.</li>
+  <li>Record glove sessions of the five letters, from more than one person, and train a glove model. The webcam bend values in 1.5 are the shapes the glove must separate.</li>
+</ul>
+</div>
+
+<!-- ============================== SECTION 2 ============================== -->
+<h2><span class="num">2</span>Project resources and documentation</h2>
+
+<table>
+  <thead><tr><th style="width:32%">Resource</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td>Code repository<br><a href="https://github.com/Mahbub157/signtalk">github.com/Mahbub157/signtalk</a></td><td>All code, documents and saved results. Public. Commit history records each build step on 2 December 2026.</td></tr>
+    <tr><td>Video: <code>demo.mov</code><br>attached to this submission</td><td>Screen recording of the synthetic end-to-end demo in Terminal, with its speech output. Invented data, not a glove and not the webcam.</td></tr>
+    <tr><td><code>README.md</code></td><td>What the project is, what runs, what does not, and how to run the demo.</td></tr>
+    <tr><td><code>docs/architecture.md</code></td><td>The stages, the 12-number layout and why the sensor can be swapped.</td></tr>
+    <tr><td><code>docs/hardware-status.md</code></td><td>Hardware received, what was done with it, and webcam measurements.</td></tr>
+    <tr><td><code>docs/bill-of-materials.md</code></td><td>Parts received, parts planned, and software used with licences.</td></tr>
+    <tr><td><code>docs/results/</code></td><td>The saved output behind every number in this report (table 1.6).</td></tr>
+    <tr><td><code>scripts/demo.py</code></td><td>Synthetic end-to-end demo with speech.</td></tr>
+    <tr><td><code>scripts/live_demo.py</code></td><td>Live webcam to speech, and a replay mode that needs no camera.</td></tr>
+    <tr><td>Public dataset used for testing</td><td>ASL Alphabet Hand Landmarks by borisgraudt on Kaggle, version 1. Public domain (CC0). Used for testing only, never for training.</td></tr>
+  </tbody>
+</table>
+<p class="note">No photographs or renderings of hardware exist. No working hardware demonstration exists.</p>
+
+<!-- ============================== SECTION 3 ============================== -->
+<h2><span class="num">3</span>Feedback: overall experience</h2>
+<div class="placeholder">
+  <div class="placeholder-tag">Placeholder. To be written by Mahbub</div>
+  <p>Factual reminders of what happened, for reference while writing:</p>
+  <ul>
+    <li>Award accepted 23 September 2026.</li>
+    <li>Received from think[box]: ESP32-S3 Sense, Basic Starter Kit for ESP32, Seeed Studio XIAO Starter Kit.</li>
+    <li>The $50 think[box] materials credit was not spent.</li>
+    <li>The laptop available during the semester could not be used for development. A replacement was bought the week of 1 December.</li>
+    <li>The team member responsible for the electronics left the project.</li>
+    <li>All software was written on 2 December 2026.</li>
+  </ul>
+</div>
+
+<!-- ============================== SECTION 4 ============================== -->
+<h2><span class="num">4</span>Feedback: program improvements</h2>
+<div class="placeholder">
+  <div class="placeholder-tag">Placeholder. To be written by Mahbub</div>
+  <p>Factual reminders, for reference while writing:</p>
+  <ul>
+    <li>The hardware was received but no sensors were purchased, and the board was never flashed.</li>
+    <li>SignTalk also holds a $1,918 Sears think[box] Student Project Fund award. Its interim report is due 29 January 2027.</li>
+  </ul>
+</div>
+
+</body>
+</html>

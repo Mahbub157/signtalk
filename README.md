@@ -14,7 +14,7 @@ Every number below comes from a file in this repository. The last column says wh
 
 | What runs | Result | Source |
 |---|---|---|
-| End-to-end demo on invented data: sensor, features, classifier, letter assembly, speech | Signs "CAB CLAY BAY" and speaks all three words correctly. 370 frames, 16.5 seconds in real time. | `docs/results/demo_fast_mute.txt`, commit `1e3e49f` |
+| End-to-end demo on invented data: sensor, features, classifier, letter assembly, speech | Signs "CAB CLAY BAY" and speaks all three words correctly. 370 frames, 17.1 seconds in real time. | `docs/results/demo_realtime.txt` |
 | Classifier on invented data | 0.871 accuracy on 599 test windows from a separate stream. All errors are a letter confused with the movement between letters. No letter was confused with another letter. | `docs/results/synthetic_training.txt` |
 | Letter assembly | 21 raw predictions for "CAB" became exactly 3 letters. | `docs/results/spell_demo.txt` |
 | Speech | Speaks text through the Mac's built-in `say` command. No internet or API key. | `signtalk/speech.py` |
@@ -27,7 +27,7 @@ Every number below comes from a file in this repository. The last column says wh
 
 - **There is no glove.** The glove sensors were never purchased, the board was never flashed, and no glove firmware has been written. Nothing here has run on glove hardware. See `docs/hardware-status.md`.
 - **The webcam model fails on a public dataset, mainly because of a data format mismatch.** On 2,015 samples from a public dataset recorded by other people on other cameras, it scored 0.199. That is the same as guessing one of five letters at random. The model was trained on 3-D hand points in meters. The public files store 2-D points measured as a share of the image. When our own hand was read in the 2-D format, its finger values moved to within 0.03 to 0.04 of the public values, closing 80 percent of the gap. This was measured on letters A and B only, one session each. So the low score mainly reflects the format mismatch. Whether the model works on other people once both sides use the same format has not been tested. A two-letter attempt (A and B only, the letters with 2-D recordings) scored 804 of 804 in both formats, which does not settle it (`docs/results/two_letter_2d_test.txt`). See `docs/results/public_landmarks_eval.md` and `docs/results/coordinate_comparison.txt`.
-- **Live webcam to speech has not been run with a person signing.** `scripts/live_demo.py` connects the webcam to the classifier, letter assembly and speech. It has only been run on replayed recordings, which are easier than live signing because each letter is held for 3 seconds.
+- **Live recognition is not yet reliable.** `scripts/live_demo.py` connects the webcam to the classifier, letter assembly and speech. In three live runs, 281.9 seconds in total, every letter it committed was spoken, but it committed only 8 letters and no word grew longer than one letter. The signer had no ASL training. The intended letters were not recorded, so there is no accuracy figure (`docs/results/live_demo_sessions.txt`).
 - **Results on invented data say nothing about real signing.** The invented letter shapes are estimates, not measurements.
 - **Five letters only.** A, B, C, L and Y. Words can only be spelled from these. A double letter is fragile: "BALL" came out as "BAL" in 1 of 10 runs (`docs/results/double_letter_ball.txt`).
 - **Small amount of data.** About 10 seconds per letter, one person, one room, one day. C has 30 seconds.

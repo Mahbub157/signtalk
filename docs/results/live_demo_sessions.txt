@@ -1,0 +1,43 @@
+Live webcam to speech, scripts/live_demo.py, 2 December 2026. Three runs.
+The webcam is a stand-in for the glove, not glove data. Model:
+data/models/camera_gesture_model.joblib (trained on one person's recordings).
+The person signing had no ASL training. The letters they intended were not
+recorded, so a recognition rate cannot be computed from these runs.
+Terminal output as pasted from Terminal. MediaPipe and TensorFlow Lite start-up
+log lines (INFO and W0000) and the shell prompt are removed; nothing else is changed.
+
+--- Run 1
+   4.26s  letter C   (word so far: C)
+   6.60s  word "C"  (speaking)
+  30.63s  letter B   (word so far: B)
+  32.32s  word "B"  (speaking)
+
+Camera images: 1078 in 37.6 s. Predictions: 183.
+Words: C B
+
+--- Run 2
+   4.21s  letter C   (word so far: C)
+   6.23s  word "C"  (speaking)
+  29.35s  letter Y   (word so far: Y)
+  31.01s  word "Y"  (speaking)
+  96.49s  letter C   (word so far: C)
+  98.84s  word "C"  (speaking)
+
+Camera images: 3123 in 105.4 s. Predictions: 499.
+Words: C Y C
+
+--- Run 3
+   4.89s  letter C   (word so far: C)
+   6.88s  word "C"  (speaking)
+ 126.73s  letter Y   (word so far: Y)
+ 128.25s  word "Y"  (speaking)
+ 137.37s  letter C   (word so far: C)
+ 138.85s  word "C"  (speaking)
+
+Camera images: 4127 in 138.9 s. Predictions: 735.
+Words: C Y C
+
+--- Totals (computed from the lines above)
+Time: 281.9 s. Camera images: 8328. Predictions: 1417.
+Letters committed: 8. Words spoken: 8, each one letter long.
+Every committed letter was spoken after the 1-second pause that ends a word.
