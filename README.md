@@ -4,7 +4,7 @@
 
 SignTalk is a planned wearable glove that reads sign-language hand shapes and speaks them aloud. The goal is that a Deaf or non-verbal signer can be understood by someone who does not sign.
 
-This repository is the software only. The glove has not been built. An ESP32-S3 Sense board and two starter kits were received. The board was connected to a computer but never flashed. The flex sensors, motion sensor and contact switch were never purchased. No data has ever been recorded from a glove.
+This repository is the software only. The glove for this version has not been built. An ESP32-S3 Sense board and two starter kits were received. The board was connected to a computer but never flashed. The flex sensors, motion sensor and contact switch were never purchased. No data has ever been recorded from a glove.
 
 The software is built so that the sensor can be swapped. Every sensor produces the same 12 numbers per reading, in the layout planned for the glove: 5 finger bend values, 6 motion values and 1 thumb contact value. The later stages (features, classifier, letter assembly, speech) do not know which sensor produced the numbers. Two stand-in sensors exist today: invented data, and the MacBook webcam. The webcam is a substitute for the glove, not the product.
 

@@ -5,7 +5,9 @@ The full report with diagram and tables is report/signtalk-final-report.pdf.
 
 FIELD 1. PROJECT SUMMARY
 ------------------------------------------------------------
-SignTalk is a wearable that turns hand shapes into spoken words: a glove that reads fingerspelled letters and speaks them aloud, so that a Deaf or non-verbal person can be understood by someone who does not sign. The glove is designed: a flex sensor on each finger, a motion sensor on the back of the hand, a thumb contact switch, and an ESP32-S3 board on the wrist that sends 12 numbers to the software. This semester built the software that turns those numbers into speech. It runs end to end today and was tested on two substitute sensors, invented data and a laptop webcam. The glove hardware is not yet built.
+SignTalk is a wearable that turns hand shapes into spoken words: a glove that reads fingerspelled letters and speaks them aloud, so that a Deaf or non-verbal person can be understood by someone who does not sign. The glove is designed: a flex sensor on each finger, a motion sensor on the back of the hand, a thumb contact switch, and an ESP32-S3 board on the wrist that sends 12 numbers to the software. This semester built the software that turns those numbers into speech. It runs end to end today and was tested on two substitute sensors, invented data and a laptop webcam. The glove for this version is not yet built.
+
+SignTalk began in 2025 in Bangladesh, where it reached a first prototype glove with a hardware team. This semester the project restarted at Case Western Reserve University with one person and no hardware team. Nothing from the earlier prototype, hardware or data, is in this repository. This report covers the work done under this grant.
 
 WHAT EXISTS
 SignTalk is written in Python and runs on a MacBook. It has five stages.
@@ -17,14 +19,14 @@ SignTalk is written in Python and runs on a MacBook. It has five stages.
 Five letters are supported: A, B, C, L and Y. Most pairs differ by a full bend of at least one finger, which flex sensors can detect. C is the exception: every finger is half bent.
 
 HARDWARE STATUS
-No glove was built, and no sensor reading in this project came from a glove. Nothing was tested on glove hardware.
+No glove was built during this grant, and no sensor reading in this repository came from a glove. Nothing was tested on glove hardware.
 - ESP32-S3 Sense board, from think[box]: received 22 October 2026 (shipping delay), box opened, connected to a computer, never flashed.
-- Basic Starter Kit for ESP32, from think[box]: received, unused.
-- Seeed Studio XIAO Starter Kit, from think[box]: received, unused.
+- Basic Starter Kit for ESP32, from think[box]: received 22 October 2026, unused.
+- Seeed Studio XIAO Starter Kit, from think[box]: received 22 October 2026, unused.
 - Flex sensors, motion sensor (IMU), contact switch: never purchased, planned only.
 - Glove firmware: not written.
 - $50 think[box] materials credit: not received.
-There were two causes. First, the project ran with one person and no hardware team. The hardware collaborator left, and attempts to recruit someone with electronics experience did not succeed, so nobody did the wiring. Second, the laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought the week of 1 December.
+There were two causes. First, there was no hardware team. The project restarted at Case Western this semester with one person, and attempts to find someone to help with the electronics did not succeed, so nobody did the wiring. Second, the laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought the week of 1 December.
 The award was accepted on 23 September 2026. All of the software was written on 2 December 2026 in one working session. The repository's commit history from that day records the order of the work.
 
 THE DESIGN
@@ -52,7 +54,7 @@ Y: 0.25, 0.89, 1.00, 0.79, 0.25
 These are the shapes a glove's flex sensors would need to tell apart. A thumb folded across the palm reads only 0.45, because the webcam measures the base of the thumb poorly.
 
 WHAT DOES NOT WORK YET
-- There is no glove yet.
+- There is no glove for this version yet.
 - Live recognition is not yet reliable. In three live runs, 281.9 seconds in total, the pipeline worked from camera to speech and every letter it committed was spoken. But it committed only 8 letters, and no word grew longer than one letter. The signer had no ASL training, so live hand shapes may differ from the recorded ones. The model learned from one short recording per letter.
 - On the public dataset from other people it scored 0.199, at chance, mostly because of the format mismatch. Whether it works on other people once the formats match has not been tested.
 - Five letters, one person, one room, one day, about 10 seconds of recording per letter (30 for C).
@@ -97,21 +99,19 @@ No photographs of hardware exist. The glove drawing in the report is a design dr
 
 FIELD 3. FEEDBACK: OVERALL EXPERIENCE
 ------------------------------------------------------------
-The program gave me hardware to start with: an ESP32-S3 Sense board and two starter kits. I did not have to find or buy a development board myself.
+I appreciated that the program provided hardware from the start. The ESP32-S3 Sense board and the two starter kits gave me a development platform without having to source one myself.
 
-The think[box] Discord channel let every grantee introduce their project. It was a simple way to see what others were building.
+The Discord channel was a nice touch. Reading other grantees' introductions gave me a sense of what others were working on. Access to the Sears think[box] space and its other resources is also a real benefit of the program.
 
-The award also opened access to the Sears think[box] space and to other opportunities think[box] offers.
+The board and kits arrived on 22 October 2026, about a month after the award, because of shipping delays, which shortened the time available for hardware work. I also did not receive the $50 materials credit.
 
-Two things made the semester harder. The ESP32-S3 board arrived on 22 October 2026, about a month after the award was accepted on 23 September, because of shipping delays. I did not receive the $50 materials credit.
-
-I worked on SignTalk alone. The hardware collaborator left, and I could not find someone with electronics experience to replace them. Without that skill on the team, the glove was not wired, and I built and tested the software layer instead.
+SignTalk started in 2025 in Bangladesh, where I worked with a hardware team and built a first prototype glove. Starting again at Case Western this semester, I did not yet have that network, and I struggled to find someone to help with the hardware. So I focused on the software and built it to work with the glove once the hardware is ready.
 ------------------------------------------------------------
 
 
 FIELD 4. FEEDBACK: PROGRAM IMPROVEMENTS
 ------------------------------------------------------------
-Hold an in-person meeting or event for grantees, especially early in the semester. Grantees could hear about each other's projects in more detail than a Discord introduction allows.
+One suggestion would be an in-person kickoff meeting or small event for grantees early in the semester. It would be a chance to learn about each other's projects in more detail than a Discord introduction allows.
 
-Use that event to connect people who need hardware help with people who have it. A single-person team with a software background, like mine, could then find a collaborator for the electronics before the build stalls.
+It could also help grantees find collaborators. Someone new to campus, as I was, might meet people with hardware experience who are interested in helping. I think this could make a real difference for teams that are missing a particular skill.
 ------------------------------------------------------------

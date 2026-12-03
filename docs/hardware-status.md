@@ -7,8 +7,8 @@ Written from what happened, including what failed. Last updated 2 December 2026.
 | Item | Status |
 |---|---|
 | ESP32-S3 Sense board | Received from think[box] on 22 October 2026, delayed by shipping issues. Box opened, board connected to a computer. Never flashed. |
-| Basic Starter Kit for ESP32 | Received from think[box]. Not used to build the glove. |
-| Seeed Studio XIAO Starter Kit | Received from think[box]. Not used to build the glove. |
+| Basic Starter Kit for ESP32 | Received from think[box] on 22 October 2026. Not used to build the glove. |
+| Seeed Studio XIAO Starter Kit | Received from think[box] on 22 October 2026. Not used to build the glove. |
 | Flex sensors, IMU, contact switch | Never purchased. Planned only. |
 | think[box] materials credit, $50 | Not received. |
 | Firmware | Not written. The planned `firmware/` folder does not exist. |
@@ -20,7 +20,9 @@ No sensor was bought, so none was wired. No reading has ever been taken from a g
 Causes:
 
 - The laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought the week of 1 December 2026.
-- The project ran with one person. The hardware collaborator left, and attempts to recruit someone with electronics experience did not succeed.
+- There was no hardware team. The project restarted at Case Western this semester with one person, and attempts to find someone to help with the electronics did not succeed.
+
+Background, as reported by Mahbub Ahmed: SignTalk began in 2025 in Bangladesh, where it reached a first prototype glove with a hardware team. Nothing from that prototype, hardware or data, is in this repository.
 
 ## Webcam stand-in: working
 

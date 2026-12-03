@@ -26,7 +26,7 @@ Writing style for anything human-readable (README, docstrings, report text): no 
 Read these before proposing anything.
 
 **1. There is no working hardware.**
-The ESP32-S3 Sense board and starter kits were received but never wired to sensors and never flashed. The hardware collaborator left the project. No sensor data has ever been captured from a real glove. Nothing in this repository has been verified on hardware.
+The ESP32-S3 Sense board and starter kits were received but never wired to sensors and never flashed. There has been no hardware team at Case Western; an earlier 2025 prototype built in Bangladesh is not part of this repository. No sensor data has ever been captured from a real glove. Nothing in this repository has been verified on hardware.
 
 **2. Never claim hardware verification.**
 Any firmware in this repo is unverified. Any README, comment, commit message or report text must say so plainly. Do not write "tested on device", "working prototype" or similar. If a function has never run against real sensors, its docstring says so.
