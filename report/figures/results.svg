@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 156" width="100%" role="img" aria-label="Accuracy of each test, from 0 to 1" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<text x="0" y="20" font-size="10.5" fill="#1c1c1c">Classifier, invented data</text>
+<text x="0" y="33" font-size="8" fill="#6b6b6b">synthetic_training.txt</text>
+<rect x="230" y="11" width="300" height="14" fill="#efefef"/>
+<rect x="230" y="11" width="261.3" height="14" fill="#1c1c1c"/>
+<text x="230" y="37" font-size="9" fill="#6b6b6b">0.871 on 599 windows</text>
+<text x="0" y="54" font-size="10.5" fill="#1c1c1c">Classifier, webcam, same recordings</text>
+<text x="0" y="67" font-size="8" fill="#6b6b6b">camera_same_session.txt</text>
+<rect x="230" y="45" width="300" height="14" fill="#efefef"/>
+<rect x="230" y="45" width="296.4" height="14" fill="#1c1c1c"/>
+<text x="230" y="71" font-size="9" fill="#6b6b6b">0.988 on 84 windows, optimistic</text>
+<text x="0" y="88" font-size="10.5" fill="#1c1c1c">Classifier, other people (public data)</text>
+<text x="0" y="101" font-size="8" fill="#6b6b6b">public_landmarks_eval.md</text>
+<rect x="230" y="79" width="300" height="14" fill="#efefef"/>
+<rect x="230" y="79" width="59.7" height="14" fill="#a8462c"/>
+<text x="230" y="105" font-size="9" fill="#6b6b6b">0.199 on 2,015 samples</text>
+<line x1="290.0" y1="76" x2="290.0" y2="96" stroke="#1c1c1c" stroke-width="1" stroke-dasharray="2 2"/>
+<text x="294.0" y="90" font-size="9" fill="#1c1c1c">chance, 0.20</text>
+<text x="0" y="122" font-size="10.5" fill="#1c1c1c">Full pipeline, replayed webcam frames</text>
+<text x="0" y="135" font-size="8" fill="#6b6b6b">live_demo_replay.txt</text>
+<rect x="230" y="113" width="300" height="14" fill="#efefef"/>
+<rect x="230" y="113" width="300.0" height="14" fill="#1c1c1c"/>
+<text x="230" y="139" font-size="9" fill="#6b6b6b">13 of 13 letters</text>
+<text x="230.0" y="152" text-anchor="middle" font-size="9" fill="#6b6b6b">0</text>
+<text x="380.0" y="152" text-anchor="middle" font-size="9" fill="#6b6b6b">0.5</text>
+<text x="530.0" y="152" text-anchor="middle" font-size="9" fill="#6b6b6b">1</text>
+</svg>

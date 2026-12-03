@@ -10,7 +10,7 @@ Written from what happened, including what failed. Last updated 2 December 2026.
 | Basic Starter Kit for ESP32 | Received from think[box]. Not used to build the glove. |
 | Seeed Studio XIAO Starter Kit | Received from think[box]. Not used to build the glove. |
 | Flex sensors, IMU, contact switch | Never purchased. Planned only. |
-| think[box] materials credit, $50 | Not spent. |
+| think[box] materials credit, $50 | Not received. |
 | Firmware | Not written. The planned `firmware/` folder does not exist. |
 | Glove sensor code (`signtalk/sensors/glove.py`) | Not written. |
 | Data recorded from a glove | None. |
@@ -19,8 +19,8 @@ No sensor was bought, so none was wired. No reading has ever been taken from a g
 
 Causes:
 
-- The laptop available during the semester could not be used for development. A replacement was bought the week of 1 December 2026.
-- The hardware collaborator left the project.
+- The laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought the week of 1 December 2026.
+- The project ran with one person. The hardware collaborator left, and attempts to recruit someone with electronics experience did not succeed.
 
 ## Webcam stand-in: working
 

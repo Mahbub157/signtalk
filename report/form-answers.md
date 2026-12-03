@@ -5,7 +5,7 @@ The full report with diagram and tables is report/signtalk-final-report.pdf.
 
 FIELD 1. PROJECT SUMMARY
 ------------------------------------------------------------
-SignTalk is planned as a glove that reads fingerspelled letters and speaks them aloud, so that a Deaf or non-verbal person can be understood by someone who does not sign. This summary covers the software, which runs end to end today: a sensor reading goes in and a spoken word comes out. It has been tested on two substitute sensors, invented data and a laptop webcam. The glove itself has not been built.
+SignTalk is a wearable that turns hand shapes into spoken words: a glove that reads fingerspelled letters and speaks them aloud, so that a Deaf or non-verbal person can be understood by someone who does not sign. The glove is designed: a flex sensor on each finger, a motion sensor on the back of the hand, a thumb contact switch, and an ESP32-S3 board on the wrist that sends 12 numbers to the software. This semester built the software that turns those numbers into speech. It runs end to end today and was tested on two substitute sensors, invented data and a laptop webcam. The glove hardware is not yet built.
 
 WHAT EXISTS
 SignTalk is written in Python and runs on a MacBook. It has five stages.
@@ -23,8 +23,8 @@ No glove was built, and no sensor reading in this project came from a glove. Not
 - Seeed Studio XIAO Starter Kit, from think[box]: received, unused.
 - Flex sensors, motion sensor (IMU), contact switch: never purchased, planned only.
 - Glove firmware: not written.
-- $50 think[box] materials credit: not spent.
-There were two causes. The laptop available during the semester could not be used for development, and a replacement was not bought until the week of 1 December. The team member responsible for the electronics left the project, and nobody else attempted the wiring.
+- $50 think[box] materials credit: not received.
+There were two causes. First, the project ran with one person and no hardware team. The hardware collaborator left, and attempts to recruit someone with electronics experience did not succeed, so nobody did the wiring. Second, the laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought the week of 1 December.
 The award was accepted on 23 September 2026. All of the software was written on 2 December 2026 in one working session. The repository's commit history from that day records the order of the work.
 
 THE DESIGN
@@ -52,7 +52,7 @@ Y: 0.25, 0.89, 1.00, 0.79, 0.25
 These are the shapes a glove's flex sensors would need to tell apart. A thumb folded across the palm reads only 0.45, because the webcam measures the base of the thumb poorly.
 
 WHAT DOES NOT WORK YET
-- There is no glove.
+- There is no glove yet.
 - Live recognition is not yet reliable. In three live runs, 281.9 seconds in total, the pipeline worked from camera to speech and every letter it committed was spoken. But it committed only 8 letters, and no word grew longer than one letter. The signer had no ASL training, so live hand shapes may differ from the recorded ones. The model learned from one short recording per letter.
 - On the public dataset from other people it scored 0.199, at chance, mostly because of the format mismatch. Whether it works on other people once the formats match has not been tested.
 - Five letters, one person, one room, one day, about 10 seconds of recording per letter (30 for C).
@@ -78,7 +78,7 @@ All code, documents and saved results. The commit history records each build ste
 
 Video: demo.mov, attached to this submission. A Screen recording of the synthetic end-to-end demo running in Terminal, with its speech output. Invented data, not a glove and not the webcam.
 
-Report: signtalk-final-report.pdf, attached. Includes the architecture diagram, the full results table and the measured finger-bend values.
+Report: signtalk-final-report.pdf, attached. Includes a design drawing of the planned glove, the architecture diagram, charts of the test results, hand-tracking images, the full results table and the measured finger-bend values.
 
 In the repository:
 README.md: what the project is, what runs, what does not, how to run the demo.
@@ -91,7 +91,7 @@ scripts/live_demo.py: live webcam to speech, and a replay mode that needs no cam
 
 Public dataset used for testing only: ASL Alphabet Hand Landmarks by borisgraudt on Kaggle, version 1, public domain (CC0).
 
-No photographs or renderings of hardware exist. No working hardware demonstration exists.
+No photographs of hardware exist. The glove drawing in the report is a design drawing, not a photograph. No hardware demonstration exists.
 ------------------------------------------------------------
 
 
@@ -102,9 +102,9 @@ FIELD 3. FEEDBACK: OVERALL EXPERIENCE
 Factual reminders, delete before submitting:
 - Award accepted 23 September 2026.
 - Received from think[box]: ESP32-S3 Sense, Basic Starter Kit for ESP32, Seeed Studio XIAO Starter Kit.
-- The $50 think[box] materials credit was not spent.
-- The laptop available during the semester could not be used for development. A replacement was bought the week of 1 December.
-- The team member responsible for the electronics left the project.
+- The $50 think[box] materials credit was not received.
+- The laptop available during the semester was old. The development tools did not run properly on it. A replacement was bought the week of 1 December.
+- The project ran with one person. The hardware collaborator left, and attempts to recruit someone with electronics experience did not succeed.
 - All software was written on 2 December 2026.
 ------------------------------------------------------------
 

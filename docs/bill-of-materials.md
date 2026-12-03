@@ -10,7 +10,7 @@ Last updated 2 December 2026. Funding: a $1,918 Sears think[box] Student Project
 | Basic Starter Kit for ESP32 | 1 | think[box] | Received. Not used. |
 | Seeed Studio XIAO Starter Kit | 1 | think[box] | Received. Not used. |
 
-The $50 think[box] materials credit was not spent.
+The $50 think[box] materials credit was not received.
 
 ## Hardware planned for the glove
 
