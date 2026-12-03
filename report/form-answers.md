@@ -18,7 +18,7 @@ Five letters are supported: A, B, C, L and Y. Most pairs differ by a full bend o
 
 HARDWARE STATUS
 No glove was built, and no sensor reading in this project came from a glove. Nothing was tested on glove hardware.
-- ESP32-S3 Sense board, from think[box]: received, box opened, connected to a computer, never flashed.
+- ESP32-S3 Sense board, from think[box]: received 22 October 2026 (shipping delay), box opened, connected to a computer, never flashed.
 - Basic Starter Kit for ESP32, from think[box]: received, unused.
 - Seeed Studio XIAO Starter Kit, from think[box]: received, unused.
 - Flex sensors, motion sensor (IMU), contact switch: never purchased, planned only.
@@ -97,23 +97,21 @@ No photographs of hardware exist. The glove drawing in the report is a design dr
 
 FIELD 3. FEEDBACK: OVERALL EXPERIENCE
 ------------------------------------------------------------
-[PLACEHOLDER. TO BE WRITTEN BY MAHBUB.]
+The program gave me hardware to start with: an ESP32-S3 Sense board and two starter kits. I did not have to find or buy a development board myself.
 
-Factual reminders, delete before submitting:
-- Award accepted 23 September 2026.
-- Received from think[box]: ESP32-S3 Sense, Basic Starter Kit for ESP32, Seeed Studio XIAO Starter Kit.
-- The $50 think[box] materials credit was not received.
-- The laptop available during the semester was old. The development tools did not run properly on it. A replacement was bought the week of 1 December.
-- The project ran with one person. The hardware collaborator left, and attempts to recruit someone with electronics experience did not succeed.
-- All software was written on 2 December 2026.
+The think[box] Discord channel let every grantee introduce their project. It was a simple way to see what others were building.
+
+The award also opened access to the Sears think[box] space and to other opportunities think[box] offers.
+
+Two things made the semester harder. The ESP32-S3 board arrived on 22 October 2026, about a month after the award was accepted on 23 September, because of shipping delays. I did not receive the $50 materials credit.
+
+I worked on SignTalk alone. The hardware collaborator left, and I could not find someone with electronics experience to replace them. Without that skill on the team, the glove was not wired, and I built and tested the software layer instead.
 ------------------------------------------------------------
 
 
 FIELD 4. FEEDBACK: PROGRAM IMPROVEMENTS
 ------------------------------------------------------------
-[PLACEHOLDER. TO BE WRITTEN BY MAHBUB.]
+Hold an in-person meeting or event for grantees, especially early in the semester. Grantees could hear about each other's projects in more detail than a Discord introduction allows.
 
-Factual reminders, delete before submitting:
-- The hardware was received but no sensors were purchased, and the board was never flashed.
-- SignTalk also holds a $1,918 Sears think[box] Student Project Fund award. Its interim report is due 29 January 2027.
+Use that event to connect people who need hardware help with people who have it. A single-person team with a software background, like mine, could then find a collaborator for the electronics before the build stalls.
 ------------------------------------------------------------

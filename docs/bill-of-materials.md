@@ -6,7 +6,7 @@ Last updated 2 December 2026. Funding: a $1,918 Sears think[box] Student Project
 
 | Item | Quantity | Supplier | Status |
 |---|---|---|---|
-| ESP32-S3 Sense board | 1 | think[box] | Received. Connected to a computer. Never flashed. |
+| ESP32-S3 Sense board | 1 | think[box] | Received 22 October 2026. Connected to a computer. Never flashed. |
 | Basic Starter Kit for ESP32 | 1 | think[box] | Received. Not used. |
 | Seeed Studio XIAO Starter Kit | 1 | think[box] | Received. Not used. |
 

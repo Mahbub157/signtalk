@@ -6,7 +6,7 @@ Written from what happened, including what failed. Last updated 2 December 2026.
 
 | Item | Status |
 |---|---|
-| ESP32-S3 Sense board | Received from think[box]. Box opened, board connected to a computer. Never flashed. |
+| ESP32-S3 Sense board | Received from think[box] on 22 October 2026, delayed by shipping issues. Box opened, board connected to a computer. Never flashed. |
 | Basic Starter Kit for ESP32 | Received from think[box]. Not used to build the glove. |
 | Seeed Studio XIAO Starter Kit | Received from think[box]. Not used to build the glove. |
 | Flex sensors, IMU, contact switch | Never purchased. Planned only. |
