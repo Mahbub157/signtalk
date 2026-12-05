@@ -22,7 +22,7 @@ HARDWARE STATUS
 No glove was built during this grant, and no sensor reading in this repository came from a glove. Nothing was tested on glove hardware.
 - ESP32-S3 Sense board, from think[box]: received 22 October 2026 (shipping delay), flashed and tested: a test program was loaded onto the board and ran.
 - Basic Starter Kit for ESP32, from think[box]: received 22 October 2026.
-- Seeed Studio XIAO Starter Kit, from think[box]: received 22 October 2026.
+- Seeed Studio XIAO Starter Kit, from think[box]: received 22 October 2026, tested with the board. The kit is made for this board family, so this checks the board's connections before the glove sensors are wired to it.
 - Flex sensors, motion sensor (IMU), contact switch: never purchased, planned only.
 - Glove firmware: not yet written. The board has run a test program. A sensor-reading test program is in firmware/flash_test/.
 - $50 think[box] materials credit: not received.
