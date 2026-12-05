@@ -7,8 +7,8 @@ Last updated 2 December 2026.
 | Item | Quantity | Supplier | Status |
 |---|---|---|---|
 | ESP32-S3 Sense board | 1 | think[box] | Received 22 October 2026. Flashed and tested with a test program. |
-| Basic Starter Kit for ESP32 | 1 | think[box] | Received 22 October 2026. |
-| Seeed Studio XIAO Starter Kit | 1 | think[box] | Received 22 October 2026. Tested with the board. |
+| Basic Starter Kit for ESP32 | 1 | think[box] | Received 22 October 2026. Flashed and tested with a test program. |
+| Seeed Studio XIAO Starter Kit | 1 | think[box] | Received 22 October 2026. Flashed and tested with a test program. |
 
 The $50 think[box] materials credit was not received.
 

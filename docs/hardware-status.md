@@ -7,8 +7,8 @@ Written from what happened, including what failed. Last updated 2 December 2026.
 | Item | Status |
 |---|---|
 | ESP32-S3 Sense board | Received from think[box] on 22 October 2026, delayed by shipping issues. Box opened, board connected to a computer. Flashed and tested on 4 December 2026, as reported by Mahbub Ahmed: a test program was loaded and ran. A sensor-reading test program is in `firmware/flash_test/`. |
-| Basic Starter Kit for ESP32 | Received from think[box] on 22 October 2026. |
-| Seeed Studio XIAO Starter Kit | Received from think[box] on 22 October 2026. Tested with the board on 4 December 2026, as reported by Mahbub Ahmed. |
+| Basic Starter Kit for ESP32 | Received from think[box] on 22 October 2026, delayed by shipping. Flashed and tested on 4 December 2026, as reported by Mahbub Ahmed. |
+| Seeed Studio XIAO Starter Kit | Received from think[box] on 22 October 2026, delayed by shipping. Flashed and tested on 4 December 2026, as reported by Mahbub Ahmed. |
 | Flex sensors, IMU, contact switch | Never purchased. Planned only. |
 | think[box] materials credit, $50 | Not received. |
 | Firmware | Not written. The planned `firmware/` folder does not exist. |
