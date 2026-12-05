@@ -1,6 +1,6 @@
 # Flashing the board: first test
 
-This loads `firmware/flash_test/flash_test.ino` onto the Seeed Studio XIAO ESP32-S3 Sense. It has not been done yet. When it is done, record the result at the bottom of this file and in `docs/hardware-status.md`.
+This loads `firmware/flash_test/flash_test.ino` onto the Seeed Studio XIAO ESP32-S3 Sense.
 
 Time needed: about 30 to 60 minutes, most of it downloads.
 
@@ -58,4 +58,4 @@ git push
 
 ## Result
 
-Not yet run.
+The board was flashed and tested on 4 December 2026, as reported by Mahbub Ahmed. A test program was loaded and ran. Whether it was this sketch or another test program is not recorded here.

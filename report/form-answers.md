@@ -20,11 +20,11 @@ Five letters are supported: A, B, C, L and Y. Most pairs differ by a full bend o
 
 HARDWARE STATUS
 No glove was built during this grant, and no sensor reading in this repository came from a glove. Nothing was tested on glove hardware.
-- ESP32-S3 Sense board, from think[box]: received 22 October 2026 (shipping delay), box opened, connected to a computer, never flashed.
+- ESP32-S3 Sense board, from think[box]: received 22 October 2026 (shipping delay), flashed and tested: a test program was loaded onto the board and ran.
 - Basic Starter Kit for ESP32, from think[box]: received 22 October 2026.
 - Seeed Studio XIAO Starter Kit, from think[box]: received 22 October 2026.
 - Flex sensors, motion sensor (IMU), contact switch: never purchased, planned only.
-- Glove firmware: not written. A first board test program is ready in firmware/flash_test/, not yet loaded.
+- Glove firmware: not yet written. The board has run a test program. A sensor-reading test program is in firmware/flash_test/.
 - $50 think[box] materials credit: not received.
 There were two causes. First, there was no hardware team. The project restarted at Case Western this semester with one person, and attempts to find someone to help with the electronics did not succeed, so nobody did the wiring. Second, the laptop available during the semester was old. The development tools were tried on it and did not run properly. A replacement was bought late in the semester.
 
@@ -92,7 +92,7 @@ scripts/live_demo.py: live webcam to speech, and a replay mode that needs no cam
 
 Public dataset used for testing only: ASL Alphabet Hand Landmarks by borisgraudt on Kaggle, version 1, public domain (CC0).
 
-No photographs of hardware exist. The glove drawing in the report is a design drawing, not a photograph. No hardware demonstration exists.
+The glove drawing in the report is a design drawing, not a photograph.
 ------------------------------------------------------------
 
 

@@ -4,7 +4,7 @@
 
 SignTalk is a planned wearable glove that reads sign-language hand shapes and speaks them aloud. The goal is that a Deaf or non-verbal signer can be understood by someone who does not sign.
 
-This repository is the software only. The glove for this version has not been built. An ESP32-S3 Sense board and two starter kits were received. The board was connected to a computer but never flashed. The flex sensors, motion sensor and contact switch were never purchased. No data has ever been recorded from a glove.
+This repository is the software only. The glove for this version has not been built. An ESP32-S3 Sense board and two starter kits were received. The board has been flashed and has run a test program. The flex sensors, motion sensor and contact switch were never purchased. No data has ever been recorded from a glove.
 
 The software is built so that the sensor can be swapped. Every sensor produces the same 12 numbers per reading, in the layout planned for the glove: 5 finger bend values, 6 motion values and 1 thumb contact value. The later stages (features, classifier, letter assembly, speech) do not know which sensor produced the numbers. Two stand-in sensors exist today: invented data, and the MacBook webcam. The webcam is a substitute for the glove, not the product.
 
@@ -25,7 +25,7 @@ Every number below comes from a file in this repository. The last column says wh
 
 ## What does not work
 
-- **There is no glove.** The glove sensors were never purchased, the board was never flashed, and no glove firmware has been written. Nothing here has run on glove hardware. See `docs/hardware-status.md`.
+- **There is no glove.** The glove sensors were never purchased, no glove firmware has been written. Nothing here has run on glove hardware. See `docs/hardware-status.md`.
 - **The webcam model fails on a public dataset, mainly because of a data format mismatch.** On 2,015 samples from a public dataset recorded by other people on other cameras, it scored 0.199. That is the same as guessing one of five letters at random. The model was trained on 3-D hand points in meters. The public files store 2-D points measured as a share of the image. When our own hand was read in the 2-D format, its finger values moved to within 0.03 to 0.04 of the public values, closing 80 percent of the gap. This was measured on letters A and B only, one session each. So the low score mainly reflects the format mismatch. Whether the model works on other people once both sides use the same format has not been tested. A two-letter attempt (A and B only, the letters with 2-D recordings) scored 804 of 804 in both formats, which does not settle it (`docs/results/two_letter_2d_test.txt`). See `docs/results/public_landmarks_eval.md` and `docs/results/coordinate_comparison.txt`.
 - **Live recognition is not yet reliable.** `scripts/live_demo.py` connects the webcam to the classifier, letter assembly and speech. In three live runs, 281.9 seconds in total, every letter it committed was spoken, but it committed only 8 letters and no word grew longer than one letter. The intended letters were not recorded, so there is no accuracy figure (`docs/results/live_demo_sessions.txt`).
 - **Results on invented data say nothing about real signing.** The invented letter shapes are estimates, not measurements.
