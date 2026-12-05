@@ -5,7 +5,7 @@ The full report with diagram and tables is report/signtalk-final-report.pdf.
 
 FIELD 1. PROJECT SUMMARY
 ------------------------------------------------------------
-SignTalk is a wearable that turns hand shapes into spoken words: a glove that reads fingerspelled letters and speaks them aloud, so that a Deaf or non-verbal person can be understood by someone who does not sign. The glove is designed: a flex sensor on each finger, a motion sensor on the back of the hand, a thumb contact switch, and an ESP32-S3 board on the wrist that sends 12 numbers to the software. This semester built the software that turns those numbers into speech. It runs end to end today and was tested on two substitute sensors, invented data and a laptop webcam. The glove for this version is not yet built.
+SignTalk is a wearable that turns hand gestures into spoken words: a glove that reads fingerspelled letters and speaks them aloud, so that a Deaf or non-verbal person can be understood by someone who does not sign. The glove is designed: a flex sensor on each finger, a motion sensor on the back of the hand, a thumb contact switch, and an ESP32-S3 board on the wrist that sends 12 numbers to the software. This semester built the software that turns those numbers into speech. It runs end to end today and was tested on two substitute sensors, invented data and a laptop webcam. The glove for this version is not yet built.
 
 SignTalk began in 2025 in Bangladesh, where it reached a first prototype glove with a hardware team. This semester the project restarted at Case Western Reserve University with one person and no hardware team. Nothing from the earlier prototype, hardware or data, is in this repository. This report covers the work done under this grant.
 
